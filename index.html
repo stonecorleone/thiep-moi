@@ -491,8 +491,16 @@ window.addEventListener('resize',()=>{if(!lb.hidden)tr.scrollLeft=lbi*tr.clientW
 // Google Sheet connection: paste the Apps Script web app URL (ends in /exec)
 const API='https://script.google.com/macros/s/AKfycbyfq0QLfbXaiROmp1gSD21FXAXS5K7oMOBNae6Jn8s1tKjchlkCiEVi2Yi0Tz92hFwr/exec';
 if(API)$('draftNote').hidden=true;
-const send=data=>{if(!API)return Promise.resolve();const body=new URLSearchParams(Object.assign({guest:guestName,lang},data));
-  return fetch(API,{method:'POST',mode:'no-cors',body})};
+// sent as a form into a hidden frame: reaches Apps Script reliably on every browser
+let sendN=0;
+const send=data=>{if(!API)return Promise.resolve();return new Promise((ok,fail)=>{
+  const id='sendFrame'+(++sendN),fr=document.createElement('iframe');fr.name=id;fr.hidden=true;fr.setAttribute('aria-hidden','true');
+  const f=document.createElement('form');f.method='POST';f.action=API;f.target=id;f.hidden=true;f.acceptCharset='UTF-8';
+  Object.entries(Object.assign({guest:guestName,lang},data)).forEach(([k,v])=>{const i=document.createElement('input');i.type='hidden';i.name=k;i.value=String(v);f.append(i)});
+  let done=false;const end=r=>{if(done)return;done=true;clearTimeout(tm);setTimeout(()=>{fr.remove();f.remove()},1000);r()};
+  const tm=setTimeout(()=>end(fail),15000);
+  fr.addEventListener('load',()=>end(ok));
+  document.body.append(fr,f);f.submit()})};
 
 // rsvp
 $('rsvpForm').addEventListener('submit',async e=>{e.preventDefault();const t=T[lang],yes=$('attY').checked,n=$('rName').value.trim(),c=$('rCount').value,btn=e.target.querySelector('[type=submit]');
