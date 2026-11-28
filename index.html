@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hữu Tâm &amp; Hồng Ngọc</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Be+Vietnam+Pro:wght@400;500&family=Great+Vibes&display=swap&subset=vietnamese" rel="stylesheet">
+<style>
+/* VOICE occasion, tender and formal: few hues, fine detail, air
+   IDEA a sealed burgundy envelope holding an arched invitation card with the couple's portrait, like Vietnamese printed wedding stationery
+   PICTURE the envelope with wax seal; the arched card with their studio photo rises out on tap
+   COLOUR burgundy ground (matches the ties and dried florals in their photos), white bands, blush support, champagne-gold accent
+   TYPE Great Vibes for names, Cormorant Garamond display, Be Vietnam Pro text (all with Vietnamese diacritics)
+   LAYOUT first screen: greeting, envelope, open button; then single-column bands, schedule with hanging times, photo grid, gift box that opens to a QR card, RSVP column */
+:root{color-scheme:light;--wine:#6b1426;--wine-d:#470c19;--white:#fff;--blush:#f7ebe8;--gold:#c6a15b;--gold-d:#8c6a2c;--ink:#2a1418;--soft:#6e5357;--line:#e8d4ce}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--white);color:var(--ink);font:16px/1.65 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+h2{font:600 clamp(32px,5vw,44px)/1.1 "Cormorant Garamond",Georgia,serif;margin:0 0 .4em;text-wrap:balance;color:var(--wine)}
+.script{font-family:"Great Vibes",cursive;font-weight:400}
+.band{padding-block:clamp(48px,7vw,88px);padding-inline:max(5vw,16px)}
+.wrap{max-width:760px;margin:0 auto}
+.wide{max-width:1100px;margin:0 auto}
+.center{text-align:center}
+.blush{background:var(--blush)}
+.muted{color:var(--soft)}
+.note{font-size:13px;color:var(--soft);font-style:italic}
+a{color:var(--wine)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 22px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:inherit;font:500 15px "Be Vietnam Pro",sans-serif;cursor:pointer;text-decoration:none}
+.btn.solid{background:var(--wine);border-color:var(--wine);color:#fff}
+.btn:hover{background:var(--gold);border-color:var(--gold);color:var(--wine-d)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.ph:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* language toggle */
+.lang{position:absolute;top:14px;right:14px;display:flex;border:1px solid rgba(242,217,168,.6);border-radius:999px;overflow:hidden;z-index:10}
+.lang button{background:transparent;border:0;color:#f2d9a8;font:500 13px "Be Vietnam Pro",sans-serif;min-width:44px;min-height:36px;cursor:pointer}
+.lang button[aria-pressed=true]{background:#f2d9a8;color:var(--wine-d)}
+
+/* hero */
+.hero{background:radial-gradient(120% 80% at 50% 30%,#8a1d33,var(--wine) 45%,var(--wine-d));color:#f6e7df;text-align:center;padding:clamp(56px,7vw,72px) 16px clamp(40px,6vw,72px);position:relative}
+.dear{font:italic 500 20px "Cormorant Garamond",serif;margin:0;color:#ecd3c4}
+.guest{font:600 clamp(26px,5vw,34px)/1.2 "Cormorant Garamond",serif;color:#fff;margin:2px 0 4px}
+.stage{position:relative;width:min(440px,92vw);aspect-ratio:1/1.18;margin:10px auto 22px;cursor:pointer}
+.env{position:absolute;left:0;right:0;bottom:0;height:56%;perspective:1200px}
+.env-back{position:absolute;inset:0;background:#e9d6c8;border-radius:6px}
+.env-front{position:absolute;inset:0;border-radius:6px;background:linear-gradient(160deg,#f3e4d8,#e4cdbd);clip-path:polygon(0 0,50% 52%,100% 0,100% 100%,0 100%);z-index:3;box-shadow:0 18px 30px -18px rgba(0,0,0,.5)}
+.env-front::after{content:"";position:absolute;inset:0;background:linear-gradient(20deg,transparent 48%,rgba(140,106,44,.18) 50%,transparent 52%),linear-gradient(-20deg,transparent 48%,rgba(140,106,44,.18) 50%,transparent 52%)}
+.flap{position:absolute;left:0;right:0;top:0;height:58%;background:linear-gradient(180deg,#ead8ca,#dcc2b0);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;z-index:4;transition:transform .9s ease}
+.seal{position:absolute;left:50%;top:58%;width:66px;height:66px;margin:-33px 0 0 -33px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#a4283f,#5a0f1e 70%);box-shadow:0 3px 0 #3e0a14,0 6px 12px rgba(0,0,0,.35);display:grid;place-items:center;color:#f2d9a8;font:26px/1 "Great Vibes",cursive;z-index:5;transition:opacity .4s}
+.card{position:absolute;left:9%;right:9%;bottom:5%;height:150%;background:#fff;color:var(--ink);border-radius:50% 50% 8px 8px/30% 30% 8px 8px;padding:14px 14px 16px;z-index:2;box-shadow:0 10px 28px rgba(0,0,0,.25);transform:scale(.6);transform-origin:50% 100%;transition:transform 1s .5s cubic-bezier(.2,.7,.2,1),z-index 0s .9s;display:flex;flex-direction:column;align-items:center;border:1px solid var(--line);overflow:hidden}
+.card .arch{width:100%;flex:1 1 auto;min-height:0;border-radius:50% 50% 6px 6px/36% 36% 6px 6px;overflow:hidden;border:1px solid var(--gold)}
+.card .arch img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.card small{font:500 12px "Be Vietnam Pro",sans-serif;color:var(--gold-d);margin-top:10px}
+.card .names{font-size:clamp(28px,7vw,38px);line-height:1;color:var(--wine);margin:2px 0}
+.card .cdate{font:600 17px "Cormorant Garamond",serif;color:var(--ink)}
+.stage::before{content:"囍";position:absolute;left:0;right:0;top:6%;text-align:center;font:400 clamp(90px,26vw,130px)/1 serif;color:#c6a15b;opacity:.22;transition:opacity .5s}
+.open.stage::before{opacity:0}
+.open .flap{transform:rotateX(180deg);z-index:1}
+.open .seal{opacity:0}
+.open .card{transform:none;z-index:6}
+.hero .btn{color:#fff}
+@media(prefers-reduced-motion:reduce){.flap,.card,.seal{transition:none}html{scroll-behavior:auto}}
+
+/* names on three lines where space is short */
+.n3 span{display:block}
+.n3 .amp3,.fnames .amp3{font-size:.7em;line-height:.9;color:var(--gold-d)}
+.fnames .amp3{color:#d9b874}
+@media(max-width:600px){.fnames span{display:block}}
+
+/* faint vintage florals */
+.band,.hero,footer{position:relative;overflow:hidden}
+.band>*,.hero>*:not(.lang),footer>*{position:relative;z-index:1}
+.band::before,.hero::before,.hero::after{content:"";position:absolute;width:clamp(170px,26vw,300px);aspect-ratio:310/400;background:url(img/floral.svg) no-repeat center/contain;opacity:.16;pointer-events:none;z-index:0}
+.band:nth-of-type(odd)::before{top:-30px;right:-40px;transform:scaleX(-1) rotate(-8deg)}
+.band:nth-of-type(even)::before{bottom:-40px;left:-40px;transform:rotate(180deg) scaleX(-1)}
+.hero::before,.hero::after{background-image:url(img/floral-gold.svg);opacity:.14}
+.hero::before{bottom:-30px;left:-50px}
+.hero::after{top:-40px;right:-50px;transform:rotate(180deg)}
+
+/* invitation */
+.family h3{margin:0;font:500 14px "Be Vietnam Pro",sans-serif;color:var(--gold-d)}
+.family b{display:block;font:600 21px/1.35 "Cormorant Garamond",serif;color:var(--ink)}
+.family p{margin:6px 0 0;font-size:14px;color:var(--soft)}
+.couple{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px;margin:26px 0 8px}
+.couple .who small{display:block;font-size:13px;color:var(--gold-d)}
+.couple .who .script{display:block;font-size:clamp(40px,8vw,58px);line-height:1.1;color:var(--wine)}
+.couple .who span{font:600 15px "Cormorant Garamond",serif;letter-spacing:.02em}
+.couple .amp{font-size:44px;color:var(--gold-d)}
+.portrait{width:min(300px,70vw);aspect-ratio:3/4;margin:26px auto;border-radius:50% 50% 10px 10px/38% 38% 10px 10px;overflow:hidden;border:1px solid var(--gold);padding:6px;background:#fff}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 15%;border-radius:inherit}
+.datebar{display:flex;justify-content:center;align-items:center;gap:clamp(12px,3vw,26px);margin:10px 0 4px;font:600 20px "Cormorant Garamond",serif;color:var(--wine)}
+.datebar .day{font-size:clamp(56px,9vw,72px);line-height:1;padding:0 clamp(12px,3vw,24px);border-inline:1px solid var(--gold)}
+.sched{list-style:none;padding:0;margin:26px auto;max-width:560px;text-align:left}
+.sched li{display:grid;grid-template-columns:max-content minmax(0,1fr) auto;align-items:center;gap:18px;padding:16px 0;border-top:1px solid var(--line)}
+.sched li:last-child{border-bottom:1px solid var(--line)}
+.sched time{font:600 36px/1 "Cormorant Garamond",serif;color:var(--wine);white-space:nowrap;min-width:2.6em}
+.sched time small{display:block;font-size:20px;color:var(--gold-d);margin-top:4px}
+.sched h3{margin:0;font:500 17px "Be Vietnam Pro",sans-serif}
+.sched p{margin:2px 0 0;color:var(--soft);font-size:15px}
+.sched .ico{width:64px;height:44px;flex:none}
+.count{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:460px;margin:22px auto}
+.count div{border:1px solid var(--line);border-radius:10px;padding:12px 4px;background:#fff}
+.count b{display:block;font:600 34px/1 "Cormorant Garamond",serif;color:var(--wine);font-variant-numeric:tabular-nums}
+.count span{font-size:13px;color:var(--soft)}
+
+/* venue */
+.venue{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;text-align:left}
+.venue svg{width:100%;height:auto;display:block;border-radius:10px}
+@media(prefers-reduced-motion:reduce){.car{display:none}}
+.venue h3{margin:0;font:600 24px "Cormorant Garamond",serif;color:var(--wine)}
+.venue p{margin:4px 0 14px;color:var(--soft)}
+
+/* album slider */
+.slider{--sw:min(64vw,360px);display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:18px calc(50% - var(--sw)/2) 26px;scrollbar-width:none;position:relative;margin-top:8px}
+.slider::-webkit-scrollbar{display:none}
+.slide{flex:0 0 var(--sw);scroll-snap-align:center;padding:0 8px;will-change:transform;transform-origin:50% 60%}
+.ph{display:block;width:100%;padding:0;border:0;background:#eee;margin:0;cursor:zoom-in;border-radius:16px;overflow:hidden;aspect-ratio:3/4;box-shadow:0 14px 30px -14px rgba(71,12,25,.45)}
+.ph img{width:100%;height:100%;object-fit:cover}
+.slnav{display:flex;align-items:center;justify-content:center;gap:16px}
+.btn.round{width:48px;height:48px;padding:0;font-size:24px;line-height:1}
+.slcount{font:600 20px "Cormorant Garamond",serif;color:var(--wine);min-width:4em;font-variant-numeric:tabular-nums}
+.thumbs{display:flex;gap:6px;overflow-x:auto;justify-content:safe center;padding:14px 4px 4px;scrollbar-width:none}
+.thumbs::-webkit-scrollbar{display:none}
+.thumbs button{flex:0 0 44px;height:58px;padding:0;border:2px solid transparent;border-radius:6px;overflow:hidden;cursor:pointer;opacity:.55;background:none}
+.thumbs button img{width:100%;height:100%;object-fit:cover}
+.thumbs button[aria-current=true]{opacity:1;border-color:var(--gold)}
+
+/* fullscreen viewer */
+.lb{position:fixed;inset:0;background:#120709;z-index:50}
+.lb[hidden]{display:none}
+.lbtrack{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain}
+.lbtrack::-webkit-scrollbar{display:none}
+.lbs{flex:0 0 100%;height:100%;scroll-snap-align:center;scroll-snap-stop:always;display:grid;place-items:center;padding:56px 8px 48px}
+.lbs img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:4px}
+.lb button{position:absolute;z-index:2;background:rgba(255,255,255,.14);border:0;color:#fff;width:48px;height:48px;border-radius:50%;font-size:26px;cursor:pointer}
+.lb .x{top:12px;right:12px}.lb .pv{left:12px;top:calc(50% - 24px)}.lb .nx{right:12px;top:calc(50% - 24px)}
+.lb .cnt{position:absolute;z-index:2;bottom:14px;left:0;right:0;text-align:center;color:#e9d6cc;font-size:14px;pointer-events:none}
+@media(max-width:600px){.lb .pv,.lb .nx{display:none}}
+
+/* forms */
+form{display:grid;gap:14px;text-align:left;max-width:520px;margin:24px auto 0}
+label{font-weight:500;font-size:15px;display:grid;gap:6px}
+input,select,textarea{font:16px "Be Vietnam Pro",sans-serif;padding:11px 12px;border:1px solid #cdb3ab;border-radius:10px;background:#fff;color:var(--ink);width:100%}
+textarea{min-height:90px;resize:vertical}
+.radios{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:8px}
+.radios .opt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;border:1.5px solid #d9c2bb;border-radius:14px;padding:14px 10px;min-height:96px;cursor:pointer;background:#fff;color:var(--wine);font-weight:500;transition:background .2s,border-color .2s,color .2s}
+.radios .opt svg{width:30px;height:30px}
+.radios .opt input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.radios .opt:hover{border-color:var(--gold)}
+.radios .opt:has(input:checked){background:var(--wine);border-color:var(--wine);color:#fff}
+.radios .opt:has(input:focus-visible){outline:2px solid var(--gold);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.radios .opt{transition:none}}
+.thanks{border:1px solid var(--gold);border-radius:14px;padding:22px;background:#fff;max-width:520px;margin:24px auto 0}
+.thanks h3{margin:0;font:600 26px "Cormorant Garamond",serif;color:var(--wine)}
+.wishes{display:grid;gap:12px;margin-top:22px;text-align:left}
+.wish{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.wish p{margin:0}
+.wish b{display:block;font:600 17px "Cormorant Garamond",serif;color:var(--wine);margin-top:6px}
+.empty{border:1px dashed var(--gold);border-radius:12px;padding:18px;color:var(--soft);text-align:center}
+
+/* gift box: guest drops a red envelope in */
+.gbstage{position:relative;width:min(300px,80vw);aspect-ratio:1/1.1;margin:40px auto 18px}
+.gbback{position:absolute;left:10%;right:10%;bottom:40%;height:6%;background:#3d0914;border-radius:6px 6px 0 0;z-index:1}
+.gbbody{position:absolute;left:10%;right:10%;bottom:0;height:42%;background:linear-gradient(90deg,#5a0f1e,#7d1a2f 45%,#5a0f1e);border-radius:4px 4px 10px 10px;z-index:3;box-shadow:0 18px 24px -14px rgba(0,0,0,.45)}
+.gbbody::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:16%;margin-left:-8%;background:linear-gradient(90deg,#b08a45,#d9b874,#b08a45)}
+.gblid{position:absolute;left:6%;right:6%;bottom:41%;height:12%;background:linear-gradient(90deg,#4f0c1a,#8a1d33 45%,#4f0c1a);border-radius:5px;z-index:4;transform:translate(14%,-340%) rotate(10deg);transition:transform .7s cubic-bezier(.5,0,.3,1.3) .75s}
+.gblid::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:15%;margin-left:-7.5%;background:linear-gradient(90deg,#b08a45,#d9b874,#b08a45)}
+.bow{position:absolute;left:50%;bottom:86%;width:52%;margin-left:-26%}
+.redenv{position:absolute;left:31%;right:31%;bottom:45%;height:30%;background:linear-gradient(160deg,#d6283f,#a3142a);border-radius:6px;z-index:2;display:grid;place-items:center;box-shadow:0 10px 18px -8px rgba(0,0,0,.4);animation:hover 2.4s ease-in-out infinite;transition:transform .8s cubic-bezier(.5,0,.75,0)}
+.redenv::before{content:"";position:absolute;left:0;right:0;top:0;height:38%;background:#b81c33;clip-path:polygon(0 0,100% 0,50% 100%);border-radius:6px 6px 0 0}
+.redenv span{position:relative;color:#f2d29a;font-size:clamp(26px,8vw,34px);margin-top:18%}
+@keyframes hover{0%,100%{translate:0 0}50%{translate:0 -8px}}
+.sent .redenv{animation:none;transform:translateY(150%) scale(.9)}
+.sent .gblid{transform:none}
+.hearts{position:absolute;inset:0;pointer-events:none;z-index:6}
+.hearts i{position:absolute;bottom:50%;font-style:normal;color:#c6a15b;font-size:18px;animation:rise 1.6s ease-out forwards}
+@keyframes rise{from{opacity:1;transform:translate(0,0) scale(.6)}to{opacity:0;transform:translate(var(--dx),-120px) scale(1.2)}}
+.giftinfo{max-width:480px;margin:20px auto 0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;text-align:left}
+.giftinfo h3{margin:0 0 4px;font:600 24px "Cormorant Garamond",serif;color:var(--wine)}
+.giftrow{display:grid;grid-template-columns:170px minmax(0,1fr);gap:18px;align-items:center}
+.qrbox{border:1px solid var(--gold);border-radius:10px;padding:10px;text-align:center}
+.qrbox img{width:100%;height:auto;display:block}
+.qrbox small{display:block;font-size:12px;color:var(--gold-d);line-height:1.3;margin-top:4px}
+.giftinfo dl{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 14px;font-size:15px}
+.giftinfo dt{color:var(--soft)}
+.giftinfo dd{margin:0;font-weight:500}
+@media(max-width:600px){.giftrow{grid-template-columns:minmax(0,1fr)}.qrbox{max-width:230px;margin:0 auto}}
+@media(prefers-reduced-motion:reduce){.gblid,.redenv{transition:none;animation:none}.hearts{display:none}}
+
+footer{background:var(--wine-d);color:#ecd3c4;text-align:center;padding:52px 16px 96px}
+footer .script{font-size:48px;color:#fff;line-height:1.1}
+.music{position:fixed;right:16px;bottom:16px;z-index:20;height:52px;min-width:52px;padding:0 18px 0 14px;border-radius:999px;border:1.5px solid #f2d9a8;background:var(--wine);color:#f2d9a8;cursor:pointer;display:flex;align-items:center;gap:8px;font:500 14px "Be Vietnam Pro",sans-serif;box-shadow:0 8px 20px rgba(71,12,25,.35)}
+.music::before{content:"";position:absolute;inset:-6px;border-radius:inherit;border:2px solid var(--gold);opacity:0;animation:pulse 2s ease-out infinite;pointer-events:none}
+@keyframes pulse{0%{opacity:.8;transform:scale(.92)}100%{opacity:0;transform:scale(1.25)}}
+.music .mnote{width:24px;height:24px;flex:none}
+.music .eq{display:none;align-items:flex-end;gap:3px;height:20px;width:22px}
+.music .eq i{display:block;width:3px;background:#f2d9a8;border-radius:2px;animation:eq 1s ease-in-out infinite}
+.music .eq i:nth-child(2){animation-delay:-.3s}.music .eq i:nth-child(3){animation-delay:-.6s}.music .eq i:nth-child(4){animation-delay:-.15s}
+@keyframes eq{0%,100%{height:5px}50%{height:20px}}
+.music.on{padding:0;width:52px;justify-content:center}
+.music.on::before{animation:none}
+.music.on .mnote,.music.on .mlabel{display:none}
+.music.on .eq{display:flex}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.music::before{animation:none}.music .eq i{animation:none;height:12px}}
+
+@media(max-width:600px){
+.venue{grid-template-columns:minmax(0,1fr)}
+.couple{gap:6px;margin:18px 0 4px}
+.couple .who .script{font-size:clamp(26px,7.6vw,36px);white-space:nowrap}
+.couple .who span{white-space:nowrap}
+.couple .who span{font-size:12px;letter-spacing:0}
+.couple .who small{font-size:12px}
+.couple .amp{font-size:30px}
+.portrait{width:min(250px,64vw);margin:16px auto}
+.sched time{font-size:30px}
+.sched li{gap:12px}
+.sched .ico{width:54px;height:37px}
+}
+</style>
+</head>
+<body>
+
+<header class="hero" id="top">
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" data-lang="vi" aria-pressed="true">VI</button>
+    <button type="button" data-lang="en" aria-pressed="false">EN</button>
+  </div>
+  <p class="dear" data-i="dear">Trân trọng kính mời</p>
+  <p class="guest" id="guest" data-i="guestDefault">Quý khách</p>
+  <p style="margin:0;font-size:15px" data-i="heroSub">đến dự lễ thành hôn của chúng tôi</p>
+  <div class="stage" id="stage" role="button" tabindex="0" aria-label="Mở thiệp">
+    <div class="env">
+      <div class="env-back"></div>
+      <div class="card">
+        <div class="arch"><img src="img/s3945.jpg" alt="Hữu Tâm và Hồng Ngọc"></div>
+        <small data-i="cardLabel">Thiệp mời cưới</small>
+        <div class="names script n3"><span>Hữu Tâm</span> <span class="amp3">&amp;</span> <span>Hồng Ngọc</span></div>
+        <div class="cdate">24 . 12 . 2026</div>
+      </div>
+      <div class="env-front"></div>
+      <div class="flap"></div>
+      <div class="seal" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M12 20.5C6 16.4 2.8 13 2.8 9.2 2.8 6.4 5 4.3 7.6 4.3c1.8 0 3.4 1 4.4 2.5 1-1.5 2.6-2.5 4.4-2.5 2.6 0 4.8 2.1 4.8 4.9 0 3.8-3.2 7.2-9.2 11.3Z" fill="#f2d9a8"/><path d="M7.4 7.4c-1.2.3-2 1.3-2.1 2.5" fill="none" stroke="#fff6e2" stroke-width="1.1" stroke-linecap="round" opacity=".8"/></svg></div>
+    </div>
+  </div>
+  <button class="btn solid" id="openBtn" type="button" data-i="open">Mở thiệp</button>
+</header>
+
+<section class="band center" id="invite">
+  <div class="wrap">
+    <div class="family">
+      <h3 data-i="groomFamily">Nhà trai</h3>
+      <b><span data-i="mr">Ông</span> Nguyễn Hữu Tình</b>
+      <b><span data-i="mrs">Bà</span> Đỗ Thị Thảo</b>
+      <p>Số 2 Xóm Miễu, Đội 8 Vĩnh Ninh, Đại Thanh, Hà Nội</p>
+    </div>
+    <p style="margin:26px 0 0" data-i="announce">Trân trọng báo tin lễ thành hôn của con chúng tôi</p>
+    <div class="couple">
+      <div class="who"><small data-i="groom">Chú rể</small><span class="script">Hữu Tâm</span><span>NGUYỄN HỮU TÂM</span></div>
+      <div class="amp script">&amp;</div>
+      <div class="who"><small data-i="bride">Cô dâu</small><span class="script">Hồng Ngọc</span><span>ĐÀO HỒNG NGỌC</span></div>
+    </div>
+    <div class="portrait"><img src="img/s3617.jpg" alt="Hữu Tâm và Hồng Ngọc"></div>
+    <div class="datebar"><span data-i="weekday">Thứ Năm</span><span class="day">24</span><span>12 . 2026</span></div>
+    <p class="muted" style="margin:0" data-i="lunar">(Tức ngày 16 tháng 11 năm Bính Ngọ)</p>
+    <ul class="sched">
+      <li><time>07:30<small>– 08:45</small></time><div><h3 data-i="pickup">Nhà trai đi đón dâu</h3><p data-i="pickupNote">Đoàn nhà trai đến nhà gái rước dâu</p></div><svg class="ico" viewBox="0 0 64 44" aria-hidden="true"><g fill="none" stroke="#8c6a2c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 31h4m12 0h18m12 0h6v-6c0-2-1-3-3-3.6L46 19l-6-7c-1-1.2-2-1.6-3.6-1.6H22c-1.6 0-2.6.6-3.4 1.8L14 19H9c-2 0-3 1.2-3 3v9"/><path d="M18 19l3.6-5.4c.4-.6 1-.8 1.6-.8H30V19Zm16 0v-6.2h2.6c.8 0 1.4.3 1.9.9L43 19Z"/><circle cx="16" cy="31" r="5.5"/><circle cx="46" cy="31" r="5.5"/><path d="M16 27v8m-4-4h8m26-4v8m-4-4h8" stroke-width="1"/><path d="M4 37h56" stroke-width="1" stroke-dasharray="2 3"/></g><path d="M54 14c-1.4-2.6-5-1.6-4.2 1.2.5 1.6 4.2 4 4.2 4s3.7-2.4 4.2-4c.8-2.8-2.8-3.8-4.2-1.2Z" fill="#6b1426"/><path d="M49 19l-3 2" stroke="#6b1426" stroke-width="1.2" stroke-linecap="round"/></svg></li>
+      <li><time>09:00</time><div><h3 data-i="ceremony">Lễ thành hôn</h3><p data-i="atHome">Tại tư gia nhà trai</p></div><svg class="ico" viewBox="0 0 64 44" aria-hidden="true"><g fill="none" stroke="#8c6a2c" stroke-width="1.6"><circle cx="25" cy="27" r="11"/><circle cx="25" cy="27" r="8.5" stroke-width=".8"/><circle cx="39" cy="27" r="11"/><circle cx="39" cy="27" r="8.5" stroke-width=".8"/></g><path d="M35 10l4-4 4 4-4 6Z" fill="#6b1426"/><path d="M35 10h8m-4-4v10" stroke="#fff" stroke-width=".6" opacity=".7"/><g stroke="#8c6a2c" stroke-width="1" stroke-linecap="round"><path d="M14 9l2 2m-2 0l2-2M50 8v4m-2-2h4"/></g></svg></li>
+      <li><time>10:00</time><div><h3 data-i="reception">Tiệc cưới</h3><p data-i="atHome">Tại tư gia nhà trai</p></div><svg class="ico" viewBox="0 0 64 44" aria-hidden="true"><g fill="none" stroke="#8c6a2c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(-14 22 22)"><path d="M14 8h12l-1 11a5 5 0 0 1-10 0Z"/><path d="M20 24v12m-5 0h10"/></g><g transform="rotate(14 42 22)"><path d="M36 8h12l-1 11a5 5 0 0 1-10 0Z"/><path d="M42 24v12m-5 0h10"/></g><path d="M30 5l1.5-3m2.5 4l3-2.5M28 8l-3-2" stroke-width="1.1"/></g><g fill="#6b1426" opacity=".85"><path d="M16.6 14.6h10l-.5 4.6a4.6 4.6 0 0 1-9.1 0Z" transform="rotate(-14 22 22)"/><path d="M37.4 14.6h10l-.5 4.6a4.6 4.6 0 0 1-9.1 0Z" transform="rotate(14 42 22)"/></g></svg></li>
+    </ul>
+    <div class="count" aria-live="off">
+      <div><b id="cd">–</b><span data-i="days">ngày</span></div>
+      <div><b id="ch">–</b><span data-i="hours">giờ</span></div>
+      <div><b id="cm">–</b><span data-i="mins">phút</span></div>
+      <div><b id="cs">–</b><span data-i="secs">giây</span></div>
+    </div>
+    <a class="btn" id="calBtn" href="#" target="_blank" rel="noopener" data-i="addCal">Thêm vào Google Calendar</a>
+  </div>
+</section>
+
+<section class="band blush" id="venue">
+  <div class="wrap">
+    <h2 class="center" data-i="venueTitle">Địa điểm</h2>
+    <div class="venue">
+      <svg viewBox="-24 -34 368 278" role="img" aria-label="Route map">
+        <rect x="-24" y="-34" width="368" height="278" fill="#f6efe6"/>
+        <rect width="320" height="220" fill="#f6efe6"/>
+        <g fill="#e3ead2"><rect x="14" y="16" width="70" height="44" rx="4"/><rect x="96" y="12" width="56" height="34" rx="4"/><rect x="226" y="126" width="80" height="46" rx="4"/><rect x="18" y="150" width="62" height="54" rx="4"/><rect x="170" y="176" width="48" height="32" rx="4"/></g>
+        <g stroke="#e3ead2" stroke-width="1"><path d="M14 27h70M14 38h70M14 49h70M96 23h56M96 34h56M226 138h80M226 150h80M226 161h80M18 164h62M18 178h62M18 192h62"/></g>
+        <path d="M0 108C60 96 110 128 170 112S270 70 320 82" fill="none" stroke="#cfe0ea" stroke-width="12" stroke-linecap="round"/>
+        <g fill="none" stroke="#fff" stroke-linecap="round"><path d="M0 70H320" stroke-width="9"/><path d="M124 0V220" stroke-width="9"/><path d="M210 0C206 70 236 120 232 220" stroke-width="7"/><path d="M0 140C80 150 150 150 320 120" stroke-width="7"/></g>
+        <g fill="none" stroke="#e6d9cc" stroke-width="1"><path d="M0 70H320"/><path d="M124 0V220"/></g>
+        <path id="route" d="M46 186C70 160 96 150 124 146S124 96 124 70S180 70 210 66S226 40 262 36" fill="none" stroke="#6b1426" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 7" class="routeline"/>
+        <circle cx="46" cy="186" r="9" fill="#fff" stroke="#6b1426" stroke-width="3"/>
+        <g class="car"><circle r="7" fill="#c6a15b"/><circle r="3" fill="#fff"/><animateMotion dur="6s" repeatCount="indefinite" rotate="auto"><mpath href="#route"/></animateMotion></g>
+        <g transform="translate(262 36)"><path d="M0 0C-12-14-14-20-14-26a14 14 0 0 1 28 0c0 6-2 12-14 26Z" fill="#6b1426"/><circle cy="-26" r="8" fill="#fff"/><text y="-22" text-anchor="middle" font-size="10" fill="#6b1426">囍</text></g>
+        <g font-family="Be Vietnam Pro,sans-serif" font-size="12" font-weight="500" style="paint-order:stroke;stroke:#f6efe6;stroke-width:4px">
+          <text x="60" y="206" fill="#6e5357" data-i="mapFrom">Nhà gái</text>
+          <text x="246" y="16" fill="#6b1426" text-anchor="end" data-i="mapTo">Nhà trai · Số 2 Xóm Miễu</text>
+        </g>
+      </svg>
+      <div>
+        <h3 data-i="venueName">Tư gia nhà trai</h3>
+        <p>Số 2 Xóm Miễu, Đội 8 Vĩnh Ninh, Đại Thanh, Hà Nội</p>
+        <a class="btn solid" id="mapBtn" href="#" target="_blank" rel="noopener" data-i="directions">Chỉ đường</a>
+        <p class="note" style="margin:12px 0 0" data-i="mapNote">Bản đồ minh hoạ, bấm "Chỉ đường" để mở Google Maps</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="album">
+  <div class="wide center">
+    <h2 data-i="albumTitle">Album ảnh cưới</h2>
+    <div class="slider" id="slider" tabindex="0" aria-label="Album"></div>
+    <div class="slnav">
+      <button class="btn round" type="button" id="slP" aria-label="Previous">‹</button>
+      <span class="slcount" id="slC">1 / 18</span>
+      <button class="btn round" type="button" id="slN" aria-label="Next">›</button>
+    </div>
+    <div class="thumbs" id="thumbs"></div>
+  </div>
+</section>
+
+
+<section class="band blush center" id="rsvp">
+  <div class="wrap">
+    <h2 data-i="rsvpTitle">Xác nhận tham dự</h2>
+    <p class="muted" style="margin:0" data-i="rsvpSub">Sự hiện diện của quý khách là niềm vinh hạnh cho gia đình chúng tôi. Mong quý khách báo trước sự có mặt để gia đình chuẩn bị đón tiếp thật chu đáo. Trân trọng!</p>
+    <form id="rsvpForm">
+      <label for="rName"><span data-i="yourName">Họ và tên</span><input id="rName" required autocomplete="name"></label>
+      <div>
+        <span style="font-weight:500;font-size:15px" data-i="attend">Bạn sẽ tham dự chứ?</span>
+        <div class="radios">
+          <label class="opt"><input type="radio" name="att" value="yes" id="attY" checked><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3C6.2 16.4 3 13.1 3 9.4 3 6.7 5.1 4.6 7.7 4.6c1.8 0 3.3 1 4.3 2.4 1-1.4 2.5-2.4 4.3-2.4C18.9 4.6 21 6.7 21 9.4c0 3.7-3.2 7-9 10.9Z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8.6 11.4l2.3 2.3 4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i="yes">Chắc chắn rồi</span></label>
+          <label class="opt"><input type="radio" name="att" value="no" id="attN"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="1.5"/><path d="M3.5 7l8.5 6.5L20.5 7"/></g><path d="M12 16.9c-.7-1.3-2.5-.8-2.1.6.3.8 2.1 2 2.1 2s1.8-1.2 2.1-2c.4-1.4-1.4-1.9-2.1-.6Z" fill="currentColor"/></svg><span data-i="no">Rất tiếc, không thể đến</span></label>
+        </div>
+      </div>
+      <label for="rCount"><span data-i="guests">Số người tham dự</span><select id="rCount"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select></label>
+      <button class="btn solid" type="submit" style="justify-self:start" data-i="send">Gửi xác nhận</button>
+    </form>
+    <div class="thanks" id="thanks" hidden><h3 id="thanksTitle"></h3><p id="thanksText" style="margin:6px 0 0"></p></div>
+    <p class="note" data-i="draftNote">Bản nháp: phản hồi chưa được lưu</p>
+  </div>
+</section>
+
+<section class="band center" id="wishes">
+  <div class="wrap">
+    <h2 data-i="wishTitle">Gửi lời chúc</h2>
+    <form id="wishForm" style="margin-top:12px">
+      <label for="wName"><span data-i="yourName">Họ và tên</span><input id="wName" required></label>
+      <label for="wMsg"><span data-i="yourWish">Lời chúc</span><textarea id="wMsg" required></textarea></label>
+      <button class="btn solid" type="submit" style="justify-self:start" data-i="post">Gửi lời chúc</button>
+    </form>
+    <div class="wishes" id="wishList"></div>
+  </div>
+</section>
+
+<section class="band blush center" id="gift">
+  <div class="wrap">
+    <h2 data-i="giftTitle">Hộp mừng cưới</h2>
+    <p class="muted" style="margin:0" data-i="giftSub">Gửi chút quà nhỏ chúc phúc cho cô dâu chú rể</p>
+    <div class="gbstage" id="gbox">
+      <div class="gbback"></div>
+      <div class="redenv" aria-hidden="true"><span>囍</span></div>
+      <div class="gbbody"></div>
+      <div class="gblid"><svg class="bow" viewBox="0 0 120 60" aria-hidden="true"><path d="M60 46C40 10 8 8 12 30s30 18 48 16Z" fill="#c6a15b"/><path d="M60 46C80 10 112 8 108 30s-30 18-48 16Z" fill="#c6a15b"/><path d="M60 46C46 24 26 20 24 30s18 14 36 16Z" fill="#8c6a2c" opacity=".45"/><path d="M60 46C74 24 94 20 96 30s-18 14-36 16Z" fill="#8c6a2c" opacity=".45"/><circle cx="60" cy="44" r="9" fill="#d9b874"/></svg></div>
+      <div class="hearts" id="hearts" aria-hidden="true"></div>
+    </div>
+    <button class="btn solid" type="button" id="gbBtn" data-i="giftSend">Gửi quà mừng</button>
+    <div class="giftinfo" id="giftInfo" hidden>
+      <h3 data-i="giftThanks">Cảm ơn tấm lòng của quý khách!</h3>
+      <p class="muted" style="margin:0 0 14px" data-i="giftScan">Quét mã QR hoặc chuyển khoản theo thông tin dưới đây</p>
+      <div class="giftrow">
+        <div class="qrbox"><img src="img/qr-vpbank.png" alt="VPBank QR — Nguyễn Hữu Tâm"><small data-i="qrHold">Nhấn giữ ảnh để lưu mã QR</small></div>
+        <dl>
+          <dt data-i="bank">Ngân hàng</dt><dd>VPBank</dd>
+          <dt data-i="acct">Số tài khoản</dt><dd id="acctNo">61634592</dd>
+          <dt data-i="holder">Chủ tài khoản</dt><dd>NGUYỄN HỮU TÂM</dd>
+        </dl>
+        <button class="btn" type="button" id="copyAcct" data-i="copyAcct" style="margin-top:12px">Sao chép số tài khoản</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="script fnames"><span>Hữu Tâm</span> <span class="amp3">&amp;</span> <span>Hồng Ngọc</span></div>
+  <p style="margin:8px 0 0">24 . 12 . 2026 · Hà Nội</p>
+  <p style="margin:14px 0 0;font-size:14px" data-i="thanksFooter">Rất hân hạnh được đón tiếp!</p>
+</footer>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Album">
+  <div class="lbtrack" id="lbTrack"></div>
+  <button class="x" id="lbX" type="button" aria-label="Close">×</button>
+  <button class="pv" id="lbP" type="button" aria-label="Previous">‹</button>
+  <button class="nx" id="lbN" type="button" aria-label="Next">›</button>
+  <div class="cnt" id="lbC"></div>
+</div>
+
+<audio id="bgm" src="audio/nhac.mp3" loop preload="none"></audio>
+<button class="music" id="music" type="button" aria-pressed="false">
+  <svg class="mnote" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.5V5.8l10-2.3v11.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><ellipse cx="6.6" cy="17.6" rx="2.9" ry="2.3" fill="currentColor"/><ellipse cx="16.6" cy="15.3" rx="2.9" ry="2.3" fill="currentColor"/><path d="M9 9l10-2.3" stroke="currentColor" stroke-width="1.8"/></svg>
+  <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  <span class="mlabel" data-i="musicOn">Bật nhạc</span>
+</button>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const T={
+vi:{dear:'Trân trọng kính mời',guestDefault:'Quý khách',heroSub:'đến dự lễ thành hôn của chúng tôi',cardLabel:'Thiệp mời cưới',open:'Mở thiệp',cont:'Xem tiếp ↓',groomFamily:'Nhà trai',mr:'Ông',mrs:'Bà',announce:'Trân trọng báo tin lễ thành hôn của con chúng tôi',groom:'Chú rể',bride:'Cô dâu',weekday:'Thứ Năm',lunar:'(Tức ngày 16 tháng 11 năm Bính Ngọ)',ceremony:'Lễ thành hôn',reception:'Tiệc cưới',atHome:'Tại tư gia nhà trai',days:'ngày',hours:'giờ',mins:'phút',secs:'giây',addCal:'Thêm vào Google Calendar',venueTitle:'Địa điểm',venueName:'Tư gia nhà trai',directions:'Chỉ đường',albumTitle:'Album ảnh cưới',filmTitle:'Ảnh film',prev:'‹ Trước',next:'Sau ›',rsvpTitle:'Xác nhận tham dự',rsvpSub:'Sự hiện diện của quý khách là niềm vinh hạnh cho gia đình chúng tôi. Mong quý khách báo trước sự có mặt để gia đình chuẩn bị đón tiếp thật chu đáo. Trân trọng!',yourName:'Họ và tên',attend:'Bạn sẽ tham dự chứ?',yes:'Chắc chắn rồi',no:'Rất tiếc, không thể đến',guests:'Số người tham dự',send:'Gửi xác nhận',draftNote:'Bản nháp: phản hồi chưa được lưu',wishTitle:'Gửi lời chúc',yourWish:'Lời chúc',post:'Gửi lời chúc',noWish:'Hãy là người đầu tiên gửi lời chúc đến cô dâu chú rể.',giftTitle:'Hộp mừng cưới',giftSub:'Gửi chút quà nhỏ chúc phúc cho cô dâu chú rể',bank:'Ngân hàng',acct:'Số tài khoản',holder:'Chủ tài khoản',giftNote:'Đang chờ thông tin tài khoản và mã QR',giftSend:'Gửi quà mừng',musicOn:'Bật nhạc',musicOff:'Tắt nhạc',qrHold:'Nhấn giữ ảnh để lưu mã QR',copyAcct:'Sao chép số tài khoản',copied:'Đã sao chép',giftThanks:'Cảm ơn tấm lòng của quý khách!',giftScan:'Quét mã QR hoặc chuyển khoản theo thông tin dưới đây',pickup:'Nhà trai đi đón dâu',pickupNote:'Đoàn nhà trai đến nhà gái rước dâu',mapFrom:'Nhà gái',mapTo:'Nhà trai · Số 2 Xóm Miễu',mapNote:'Bản đồ minh hoạ, bấm "Chỉ đường" để mở Google Maps',qrPending:'Mã QR sẽ được cập nhật',thanksFooter:'Rất hân hạnh được đón tiếp!',tyYes:n=>'Hẹn gặp '+n+' trong ngày vui!',tyNo:n=>'Cảm ơn '+n,txYes:c=>'Gia đình đã ghi nhận '+c+' người tham dự.',txNo:'Cảm ơn bạn đã báo cho chúng tôi biết.',calTitle:'Lễ thành hôn Hữu Tâm & Hồng Ngọc',openAria:'Mở thiệp'},
+en:{dear:'You are cordially invited',guestDefault:'Dear Guest',heroSub:'to celebrate our wedding',cardLabel:'Wedding invitation',open:'Open invitation',cont:'Continue ↓',groomFamily:'Groom’s family',mr:'Mr',mrs:'Mrs',announce:'joyfully announce the wedding of their son',groom:'Groom',bride:'Bride',weekday:'Thursday',lunar:'(16th day of the 11th lunar month)',ceremony:'Wedding ceremony',reception:'Wedding reception',atHome:'At the groom’s family home',days:'days',hours:'hours',mins:'minutes',secs:'seconds',addCal:'Add to Google Calendar',venueTitle:'Venue',venueName:'Groom’s family home',directions:'Get directions',albumTitle:'Wedding album',filmTitle:'On film',prev:'‹ Prev',next:'Next ›',rsvpTitle:'Will you join us?',rsvpSub:'Your presence would be an honour for our families. Please let us know in advance so we can prepare to welcome you properly. With warm regards!',yourName:'Your name',attend:'Will you attend?',yes:'Joyfully accept',no:'Regretfully decline',guests:'Number of guests',send:'Send reply',draftNote:'Draft: replies are not saved yet',wishTitle:'Wishes for the couple',yourWish:'Your wish',post:'Post wish',noWish:'Be the first to send the couple your wishes.',giftTitle:'Wedding gift box',giftSub:'Leave a little gift of blessing for the couple',bank:'Bank',acct:'Account no.',holder:'Account name',giftNote:'Waiting for bank details and QR code',giftSend:'Send a wedding gift',musicOn:'Play music',musicOff:'Pause music',qrHold:'Press and hold to save the QR',copyAcct:'Copy account number',copied:'Copied',giftThanks:'Thank you for your kindness!',giftScan:'Scan the QR code or transfer using the details below',pickup:'Groom\u2019s family fetches the bride',pickupNote:'The groom\u2019s family travels to the bride\u2019s home',mapFrom:'Bride\u2019s home',mapTo:'Groom\u2019s home · No. 2 Xóm Miễu',mapNote:'Illustrative map, tap "Get directions" for Google Maps',qrPending:'QR code coming soon',thanksFooter:'We look forward to celebrating with you!',tyYes:n=>'See you there, '+n+'!',tyNo:n=>'Thank you, '+n,txYes:c=>'We have noted '+c+' guest(s).',txNo:'Thank you for letting us know.',calTitle:'Wedding of Huu Tam & Hong Ngoc',openAria:'Open invitation'}
+};
+let lang='vi';try{lang=localStorage.getItem('wlang')||'vi'}catch(_){}
+let guestName='';
+const applyLang=()=>{const t=T[lang];document.documentElement.lang=lang;
+  document.querySelectorAll('[data-i]').forEach(el=>{const v=t[el.dataset.i];if(typeof v==='string')el.textContent=v});
+  if(guestName)$('guest').textContent=guestName;
+  if($('stage').classList.contains('open'))$('openBtn').textContent=t.cont;
+  $('stage').setAttribute('aria-label',t.openAria);
+  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));
+  $('calBtn').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(t.calTitle)+'&dates=20261224T020000Z/20261224T070000Z&location='+encodeURIComponent('Số 2 Xóm Miễu, Đội 8 Vĩnh Ninh, Đại Thanh, Hà Nội');
+  renderW()};
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>{lang=b.dataset.lang;try{localStorage.setItem('wlang',lang)}catch(_){}applyLang()}));
+$('mapBtn').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('Số 2 Xóm Miễu, Vĩnh Ninh, Đại Thanh, Hà Nội');
+
+// guest name from link: …#Cô-Lan
+const sections=/^(top|invite|venue|album|rsvp|wishes|gift)$/;
+const fromHex=x=>{try{return new TextDecoder().decode(new Uint8Array(x.match(/../g).map(b=>parseInt(b,16))))}catch(_){return ''}};
+const readGuest=()=>{let n='';try{n=new URLSearchParams(location.search).get('to')||''}catch(_){}
+  let h='';try{h=decodeURIComponent(location.hash.slice(1))}catch(_){h=''}
+  if(!n&&/^g(?:[0-9a-f]{2})+$/.test(h))n=fromHex(h.slice(1));
+  else if(!n&&h&&!sections.test(h))n=h.replace(/[-_]+/g,' ');
+  n=n.trim().slice(0,60);if(n){guestName=n;$('guest').textContent=n;$('rName').value=n;$('wName').value=n}};
+
+// envelope
+const openEnv=()=>{const s=$('stage');if(!s.classList.contains('open')){s.classList.add('open');$('openBtn').textContent=T[lang].cont;if(bgm.paused)playMusic()}};
+$('openBtn').addEventListener('click',()=>{if($('stage').classList.contains('open'))$('invite').scrollIntoView();else openEnv()});
+$('stage').addEventListener('click',openEnv);
+$('stage').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openEnv()}});
+
+// countdown to 09:00 Hanoi time (UTC+7)
+const target=Date.parse('2026-12-24T09:00:00+07:00');
+const tick=()=>{const d=Math.max(0,target-Date.now())/1000;const v=[Math.floor(d/86400),Math.floor(d%86400/3600),Math.floor(d%3600/60),Math.floor(d%60)];['cd','ch','cm','cs'].forEach((id,i)=>$(id).textContent=i?String(v[i]).padStart(2,'0'):v[i])};
+tick();setInterval(tick,1000);
+
+// album
+const album=['000047','000055','000067','DTH_3576','DTH_3945','DTH_4054','DTH_4289','DTH_4912','DTR02777','DTR02899','DTR03373','DTR03973','DTR05422','DUC_4496','DUC_4842','DUC_5086','DUC_5289','DUC_5510'].map(n=>'album/a_'+n+'.jpg');
+const N=album.length,sl=$('slider'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+sl.innerHTML=album.map((src,i)=>`<div class="slide"><button class="ph" type="button" data-n="${i}" aria-label="${i+1} / ${N}"><img src="${src}" alt="" loading="${i<3?'eager':'lazy'}"></button></div>`).join('');
+$('thumbs').innerHTML=album.map((src,i)=>`<button type="button" data-t="${i}" aria-label="${i+1}"><img src="${src}" alt="" loading="lazy"></button>`).join('');
+const slides=[...sl.children];let active=0,raf=0;
+const fx=()=>{raf=0;const c=sl.scrollLeft+sl.clientWidth/2;let best=0,bd=1e9;
+  slides.forEach((el,i)=>{const m=el.offsetLeft+el.offsetWidth/2,dist=(m-c)/el.offsetWidth,d=Math.min(1.5,Math.abs(dist));
+    el.style.transform=reduce?'':`perspective(900px) rotateY(${Math.max(-1,Math.min(1,dist))*-28}deg) scale(${1-.16*Math.min(1,d)})`;
+    el.style.opacity=String(1-.45*Math.min(1,d));el.style.zIndex=String(10-Math.round(d*4));if(Math.abs(m-c)<bd){bd=Math.abs(m-c);best=i}});
+  if(best!==active||!$('slC').dataset.init){active=best;$('slC').dataset.init=1;$('slC').textContent=(active+1)+' / '+N;
+    $('thumbs').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-current',String(i===active)))}};
+sl.addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(fx)},{passive:true});
+const slRO=new ResizeObserver(fx);slRO.observe(sl);
+const goTo=(i,smooth=true)=>{i=(i+N)%N;const el=slides[i];sl.scrollTo({left:el.offsetLeft-(sl.clientWidth-el.offsetWidth)/2,behavior:smooth&&!reduce?'smooth':'auto'})};
+let auto=null,touched=false;const stopAuto=()=>{clearInterval(auto);auto=null;touched=true};
+const albumIO=new IntersectionObserver(es=>{const vis=es[0].isIntersecting;if(vis&&!auto&&!touched&&!reduce)auto=setInterval(()=>{if($('lb').hidden)goTo(active+1)},4000);if(!vis&&auto){clearInterval(auto);auto=null}},{threshold:.5});
+albumIO.observe(sl);
+['pointerdown','keydown','wheel','touchstart'].forEach(ev=>sl.addEventListener(ev,stopAuto,{passive:true}));
+$('slP').addEventListener('click',()=>{stopAuto();goTo(active-1)});$('slN').addEventListener('click',()=>{stopAuto();goTo(active+1)});
+sl.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')goTo(active-1);if(e.key==='ArrowRight')goTo(active+1)});
+$('thumbs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){stopAuto();goTo(+b.dataset.t)}});
+sl.scrollLeft=0;fx();window.addEventListener('pageshow',()=>{sl.scrollLeft=0;fx()});
+
+// fullscreen viewer with swipe
+const lb=$('lb'),tr=$('lbTrack');let lastFocus=null,lbi=0;
+tr.innerHTML=album.map(src=>`<div class="lbs"><img src="${src}" alt="" loading="lazy"></div>`).join('');
+const lbIdx=()=>Math.round(tr.scrollLeft/tr.clientWidth);
+tr.addEventListener('scroll',()=>{const i=lbIdx();if(i!==lbi){lbi=i;$('lbC').textContent=(i+1)+' / '+N}},{passive:true});
+const openLb=i=>{stopAuto();lastFocus=document.activeElement;lb.hidden=false;document.body.style.overflow='hidden';lbi=i;tr.scrollLeft=i*tr.clientWidth;$('lbC').textContent=(i+1)+' / '+N;$('lbX').focus();
+  try{const r=lb.requestFullscreen?.();if(r&&r.catch)r.catch(()=>{})}catch(_){}};
+const closeLb=()=>{lb.hidden=true;document.body.style.overflow='';try{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(_){}goTo(lbi,false);if(lastFocus)lastFocus.focus()};
+const lbGo=d=>tr.scrollTo({left:(lbIdx()+d)*tr.clientWidth,behavior:reduce?'auto':'smooth'});
+sl.addEventListener('click',e=>{const b=e.target.closest('.ph');if(b)openLb(+b.dataset.n)});
+$('lbX').addEventListener('click',closeLb);$('lbP').addEventListener('click',()=>lbGo(-1));$('lbN').addEventListener('click',()=>lbGo(1));
+document.addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape')closeLb();if(e.key==='ArrowLeft')lbGo(-1);if(e.key==='ArrowRight')lbGo(1)});
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&!lb.hidden){}});
+window.addEventListener('resize',()=>{if(!lb.hidden)tr.scrollLeft=lbi*tr.clientWidth});
+
+// rsvp (draft, not stored)
+$('rsvpForm').addEventListener('submit',e=>{e.preventDefault();const t=T[lang],yes=$('attY').checked,n=$('rName').value.trim();$('thanksTitle').textContent=yes?t.tyYes(n):t.tyNo(n);$('thanksText').textContent=yes?t.txYes($('rCount').value):t.txNo;$('rsvpForm').hidden=true;$('thanks').hidden=false});
+
+// wishes (draft, this browser only)
+const wishes=[];
+function renderW(){const L=$('wishList');if(!wishes.length){const d=document.createElement('div');d.className='empty';d.textContent=T[lang].noWish;L.replaceChildren(d);return}
+  L.replaceChildren(...wishes.map(([n,m])=>{const d=document.createElement('div');d.className='wish';const p=document.createElement('p');p.textContent=m;const b=document.createElement('b');b.textContent='— '+n;d.append(p,b);return d}))}
+$('wishForm').addEventListener('submit',e=>{e.preventDefault();wishes.unshift([$('wName').value.trim(),$('wMsg').value.trim()]);renderW();e.target.reset();if(guestName)$('wName').value=guestName});
+
+// gift box: drop the envelope in, then show transfer details
+const sendGift=()=>{const g=$('gbox');if(g.classList.contains('sent'))return;g.classList.add('sent');$('gbBtn').hidden=true;
+  setTimeout(()=>{if(!reduce){const H=$('hearts');for(let k=0;k<8;k++){const i=document.createElement('i');i.textContent=k%2?'\u2665':'\u2726';i.style.left=(30+k*5.5)+'%';i.style.setProperty('--dx',((k-3.5)*14)+'px');i.style.animationDelay=(k*60)+'ms';H.append(i)}}},1350);
+  setTimeout(()=>{$('giftInfo').hidden=false;$('giftInfo').scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'})},reduce?0:1700)};
+$('gbBtn').addEventListener('click',sendGift);
+$('copyAcct').addEventListener('click',async()=>{const b=$('copyAcct');try{await navigator.clipboard.writeText('61634592');b.textContent=T[lang].copied}catch(_){b.textContent='61634592'}setTimeout(()=>b.textContent=T[lang].copyAcct,2000)});
+$('gbox').addEventListener('click',sendGift);
+
+
+// background music: starts when the invitation is opened, toggled by the button
+const bgm=$('bgm'),mb=$('music');
+const setMusic=on=>{mb.classList.toggle('on',on);mb.setAttribute('aria-pressed',String(on));mb.setAttribute('aria-label',on?T[lang].musicOff:T[lang].musicOn)};
+const playMusic=()=>{try{bgm.volume=.6;const r=bgm.play();if(r&&r.then)r.then(()=>setMusic(true)).catch(()=>setMusic(false));else setMusic(true)}catch(_){setMusic(false)}};
+mb.addEventListener('click',()=>{if(bgm.paused)playMusic();else{bgm.pause();setMusic(false)}});
+setMusic(false);bgm.addEventListener('pause',()=>setMusic(false));bgm.addEventListener('play',()=>setMusic(true));
+
+readGuest();window.addEventListener('hashchange',readGuest);
+applyLang();
+}
+</script>
+</body>
+</html>
