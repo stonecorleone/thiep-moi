@@ -489,7 +489,7 @@ document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement
 window.addEventListener('resize',()=>{if(!lb.hidden)tr.scrollLeft=lbi*tr.clientWidth});
 
 // Google Sheet connection: paste the Apps Script web app URL (ends in /exec)
-const API='https://script.google.com/macros/s/AKfycbyfq0QLfbXaiROmp1gSD21FXAXS5K7oMOBNae6Jn8s1tKjchlkCiEVi2Yi0Tz92hFwr/exec';
+const API='https://script.google.com/macros/s/AKfycbzWrtGJhxstcrVDyi3iL5nSBDSLx8hf114n1x7gFq9FJpDXhLcCAt9bhsHX5FZ9TiE/exec';
 if(API)$('draftNote').hidden=true;
 // sent as a plain GET (script tag) to the Apps Script; Google answers {saved:true} once the row is written
 let sendN=0;
