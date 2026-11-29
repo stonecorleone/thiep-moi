@@ -491,18 +491,15 @@ window.addEventListener('resize',()=>{if(!lb.hidden)tr.scrollLeft=lbi*tr.clientW
 // Google Sheet connection: paste the Apps Script web app URL (ends in /exec)
 const API='https://script.google.com/macros/s/AKfycbyfq0QLfbXaiROmp1gSD21FXAXS5K7oMOBNae6Jn8s1tKjchlkCiEVi2Yi0Tz92hFwr/exec';
 if(API)$('draftNote').hidden=true;
-// sent as a form into a hidden frame: reaches Apps Script reliably on every browser
+// sent as a plain GET (script tag) to the Apps Script; Google answers {saved:true} once the row is written
 let sendN=0;
 const send=data=>{if(!API)return Promise.resolve();return new Promise((ok,fail)=>{
-  const id='sendFrame'+(++sendN),fr=document.createElement('iframe');fr.name=id;fr.hidden=true;fr.setAttribute('aria-hidden','true');
-  const f=document.createElement('form');f.method='POST';f.action=API;f.target=id;f.hidden=true;f.acceptCharset='UTF-8';
-  Object.entries(Object.assign({guest:guestName,lang},data)).forEach(([k,v])=>{const i=document.createElement('input');i.type='hidden';i.name=k;i.value=String(v);f.append(i)});
-  let done=false,sent=false;const end=r=>{if(done)return;done=true;clearTimeout(tm);setTimeout(()=>{fr.remove();f.remove()},60000);r()};
+  const cb='__save'+Date.now()+'_'+(++sendN),q=new URLSearchParams(Object.assign({action:'save',guest:guestName,lang},data,{callback:cb}));
+  const sc=document.createElement('script');let done=false;
+  const end=(r)=>{if(done)return;done=true;clearTimeout(tm);try{delete window[cb]}catch(_){window[cb]=undefined}sc.remove();r()};
   const tm=setTimeout(()=>end(fail),20000);
-  // only Google's own response counts: an empty frame's first "load" (about:blank) is ignored
-  fr.addEventListener('load',()=>{if(!sent)return;let blank=false;try{blank=fr.contentWindow.location.href==='about:blank'}catch(_){blank=false}if(!blank)end(ok)});
-  document.body.append(fr,f);
-  setTimeout(()=>{sent=true;f.submit()},50)})};
+  window[cb]=d=>end(d&&d.saved===true?ok:fail);
+  sc.onerror=()=>end(fail);sc.src=API+'?'+q.toString();document.body.append(sc)})};
 
 // rsvp
 $('rsvpForm').addEventListener('submit',async e=>{e.preventDefault();const t=T[lang],yes=$('attY').checked,n=$('rName').value.trim(),c=$('rCount').value,btn=e.target.querySelector('[type=submit]');
