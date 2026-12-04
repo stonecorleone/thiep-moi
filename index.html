@@ -495,11 +495,14 @@ document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement
 window.addEventListener('resize',()=>{if(!lb.hidden)tr.scrollLeft=lbi*tr.clientWidth});
 
 // Google Sheet connection: paste the Apps Script web app URL (ends in /exec)
+// test mode for checking the loading state without saving: ?demo=3 (wait 3 s, succeed) or ?demo=fail (wait 3 s, fail)
+const DEMO=(()=>{try{return new URLSearchParams(location.search).get('demo')}catch(_){return null}})();
 const API='https://script.google.com/macros/s/AKfycbzWrtGJhxstcrVDyi3iL5nSBDSLx8hf114n1x7gFq9FJpDXhLcCAt9bhsHX5FZ9TiE/exec';
-if(API)$('draftNote').hidden=true;
+if(API||DEMO!==null)$('draftNote').hidden=true;
 // sent as a plain GET (script tag) to the Apps Script; Google answers {saved:true} once the row is written
 let sendN=0;
-const send=data=>{if(!API)return Promise.resolve();return new Promise((ok,fail)=>{
+const send=data=>{if(DEMO!==null){const fail=DEMO==='fail',sec=Math.min(10,Math.max(1,parseFloat(DEMO)||3));return new Promise((ok,no)=>setTimeout(fail?no:ok,sec*1000))}
+  if(!API)return Promise.resolve();return new Promise((ok,fail)=>{
   const cb='__save'+Date.now()+'_'+(++sendN),q=new URLSearchParams(Object.assign({action:'save',guest:guestName,lang},data,{callback:cb}));
   const sc=document.createElement('script');let done=false;
   const end=(r)=>{if(done)return;done=true;clearTimeout(tm);try{delete window[cb]}catch(_){window[cb]=undefined}sc.remove();r()};
