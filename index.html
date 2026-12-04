@@ -496,7 +496,9 @@ window.addEventListener('resize',()=>{if(!lb.hidden)tr.scrollLeft=lbi*tr.clientW
 
 // Google Sheet connection: paste the Apps Script web app URL (ends in /exec)
 // test mode for checking the loading state without saving: ?demo=3 (wait 3 s, succeed) or ?demo=fail (wait 3 s, fail)
-const DEMO=(()=>{try{return new URLSearchParams(location.search).get('demo')}catch(_){return null}})();
+// copies hosted anywhere else (e.g. the claude.ai preview) always run in test mode and never save
+const LIVE=/^(www\.)?huutam\.com$|\.github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
+const DEMO=(()=>{let d=null;try{d=new URLSearchParams(location.search).get('demo')}catch(_){}return d!==null?d:(LIVE?null:'3')})();
 const API='https://script.google.com/macros/s/AKfycbzWrtGJhxstcrVDyi3iL5nSBDSLx8hf114n1x7gFq9FJpDXhLcCAt9bhsHX5FZ9TiE/exec';
 if(API||DEMO!==null)$('draftNote').hidden=true;
 // sent as a plain GET (script tag) to the Apps Script; Google answers {saved:true} once the row is written
@@ -528,7 +530,7 @@ function renderW(){const L=$('wishList');if(!wishes.length){const d=document.cre
 $('wishForm').addEventListener('submit',async e=>{e.preventDefault();const n=$('wName').value.trim(),m=$('wMsg').value.trim(),btn=e.target.querySelector('[type=submit]');
   busy(btn,true);$('wishErr').hidden=true;try{await send({type:'wish',name:n,message:m})}catch(_){busy(btn,false);$('wishErr').hidden=false;return}
   busy(btn,false);wishes.unshift([n,m]);renderW();e.target.reset();if(guestName)$('wName').value=guestName});
-const loadWishes=()=>{if(!API)return;const cb='__wishes'+Date.now();
+const loadWishes=()=>{if(!API||DEMO!==null)return;const cb='__wishes'+Date.now();
   window[cb]=d=>{try{if(d&&Array.isArray(d.wishes)){wishes=d.wishes.map(w=>[String(w.name||''),String(w.message||'')]).filter(w=>w[1]);renderW()}}finally{delete window[cb];sc.remove()}};
   const sc=document.createElement('script');sc.src=API+'?action=wishes&callback='+cb;sc.onerror=()=>{delete window[cb];sc.remove()};document.body.append(sc)};
 loadWishes();
