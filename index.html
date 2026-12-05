@@ -132,10 +132,9 @@ a{color:var(--wine)}
 .dress-who b{font:600 21px "Cormorant Garamond",serif;color:var(--wine)}
 .dress-who i{font-style:normal;font-size:14px;color:var(--soft)}
 .dress-more{margin:30px 0 12px;font:600 22px "Cormorant Garamond",serif;color:var(--wine)}
-.dress-samples{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:640px;margin:0 auto 20px}
-.dress-samples .dz{aspect-ratio:3/4;border-radius:12px;border:1px solid var(--line)}
-.dress-samples .dz img{padding:4px}
-@media(max-width:600px){.dress-samples{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.dress-samples{display:flex;flex-wrap:wrap;gap:10px;max-width:760px;margin:0 auto 20px}
+.dress-samples .dz{flex:var(--r) 1 calc(var(--r) * 170px);aspect-ratio:var(--r);border-radius:12px;border:1px solid var(--line)}
+@media(max-width:600px){.dress-samples .dz{flex-basis:calc(var(--r) * 160px)}}
 @media(prefers-reduced-motion:reduce){.dz img{transition:none}}
 .dress-note{max-width:520px;margin:0 auto;font-size:15px}
 
@@ -351,10 +350,10 @@ footer .script{font-size:48px;color:#fff;line-height:1.1}
     </figure>
     <h3 class="dress-more" data-i="dressMore">Thêm gợi ý</h3>
     <div class="dress-samples">
-      <button class="dz" type="button" data-d="1" aria-label="Gợi ý trang phục 2"><img src="dress/s1.jpg" alt="" loading="lazy"></button>
-      <button class="dz" type="button" data-d="2" aria-label="Gợi ý trang phục 3"><img src="dress/s2.jpg" alt="" loading="lazy"></button>
-      <button class="dz" type="button" data-d="3" aria-label="Gợi ý trang phục 4"><img src="dress/s3.jpg" alt="" loading="lazy"></button>
-      <button class="dz" type="button" data-d="4" aria-label="Gợi ý trang phục 5"><img src="dress/s4.jpg" alt="" loading="lazy"></button>
+      <button class="dz" type="button" data-d="1" aria-label="Gợi ý trang phục 2" style="--r:0.599"><img src="dress/s1.jpg" alt="" loading="lazy"></button>
+      <button class="dz" type="button" data-d="2" aria-label="Gợi ý trang phục 3" style="--r:0.581"><img src="dress/s2.jpg" alt="" loading="lazy"></button>
+      <button class="dz" type="button" data-d="3" aria-label="Gợi ý trang phục 4" style="--r:1.238"><img src="dress/s3.jpg" alt="" loading="lazy"></button>
+      <button class="dz" type="button" data-d="4" aria-label="Gợi ý trang phục 5" style="--r:0.598"><img src="dress/s4.jpg" alt="" loading="lazy"></button>
     </div>
     <p class="muted dress-note" data-i="dressNote">Nếu không có áo dài, quý khách vui lòng chọn trang phục lịch sự. Sự hiện diện của quý khách mới là điều quý nhất.</p>
   </div>
