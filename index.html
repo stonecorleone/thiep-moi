@@ -118,6 +118,16 @@ a{color:var(--wine)}
 .venue h3{margin:0;font:600 24px "Cormorant Garamond",serif;color:var(--wine)}
 .venue p{margin:4px 0 14px;color:var(--soft)}
 
+/* dress code */
+.dress-lead{max-width:560px;margin:0 auto}
+.dress-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,4vw,40px);max-width:520px;margin:26px auto 18px}
+.dress{margin:0;background:var(--blush);border:1px solid var(--line);border-radius:999px 999px 14px 14px/34% 34% 14px 14px;padding:22px 12px 16px}
+.dress-art{width:min(150px,100%);height:auto;display:block;margin:0 auto}
+.dress figcaption{margin-top:10px;display:grid;gap:2px}
+.dress figcaption b{font:600 22px "Cormorant Garamond",serif;color:var(--wine)}
+.dress figcaption span{font-size:14px;color:var(--soft)}
+.dress-note{max-width:520px;margin:0 auto;font-size:15px}
+
 /* album slider */
 .slider{--sw:min(64vw,360px);display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:18px calc(50% - var(--sw)/2) 26px;scrollbar-width:none;position:relative;margin-top:8px}
 .slider::-webkit-scrollbar{display:none}
@@ -317,7 +327,39 @@ footer .script{font-size:48px;color:#fff;line-height:1.1}
   </div>
 </section>
 
-<section class="band" id="album">
+<section class="band center" id="dress">
+  <div class="wrap">
+    <h2 data-i="dressTitle">Trang phục</h2>
+    <p class="dress-lead" data-i="dressLead">Để ngày vui thêm ấm áp và đậm đà bản sắc, gia đình rất mong quý khách cùng diện áo dài truyền thống khi đến chung vui.</p>
+    <div class="dress-row">
+      <figure class="dress"><svg class="dress-art" viewBox="0 -4 120 204" role="img" aria-label="Áo dài nữ">
+  <path d="M60 14c0-5 7-5 7-10S60-1 57 3" fill="none" stroke="#8c6a2c" stroke-width="1.6" stroke-linecap="round"/><path d="M60 14L26 30h68Z" fill="none" stroke="#8c6a2c" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M44 40l-10 4 -18 70 9 3 15-52" fill="#f7ebe8" stroke="#8c6a2c" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M76 40l10 4 18 70-9 3-15-52" fill="#f7ebe8" stroke="#8c6a2c" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M38 98 L30 194 Q60 199 90 194 L82 98Z" fill="#e8c8c3" stroke="#8c6a2c" stroke-width="1.2"/>
+  <path d="M52 28h16l1 8c-3 3-15 3-18 0Z" fill="#6b1426" stroke="#8c6a2c" stroke-width="1.2"/>
+  <path d="M44 38c5-2 11-2 16-2s11 0 16 2l2 18c-3 8-6 14-6 22l3 20H45l3-20c0-8-3-14-6-22Z" fill="#6b1426" stroke="#8c6a2c" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M45 98 L38 192 Q58 196 78 192 L75 98Z" fill="#6b1426" stroke="#8c6a2c" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M65 37l9 20" fill="none" stroke="#e2c486" stroke-width="1.2"/>
+  <g fill="#e2c486"><circle cx="67" cy="41" r="1.2"/><circle cx="69.5" cy="46.5" r="1.2"/><circle cx="72" cy="52" r="1.2"/></g>
+  <g fill="none" stroke="#e2c486" stroke-width=".9" opacity=".9"><path d="M54 120c4-6 10-6 12 0s-6 9-8 4"/><path d="M50 150c5-5 11-4 12 2"/><path d="M60 170c4-4 9-3 10 2"/><circle cx="63" cy="136" r="2"/><circle cx="55" cy="166" r="1.6"/></g>
+</svg><figcaption><b data-i="dressWomen">Quý cô</b><span data-i="dressWomenText">Áo dài truyền thống</span></figcaption></figure>
+      <figure class="dress"><svg class="dress-art" viewBox="0 -4 120 204" role="img" aria-label="Áo dài nam và khăn đóng">
+  <path d="M60 14c0-5 7-5 7-10S60-1 57 3" fill="none" stroke="#8c6a2c" stroke-width="1.6" stroke-linecap="round"/><path d="M60 14L26 30h68Z" fill="none" stroke="#8c6a2c" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M42 40l-12 4 -16 66 11 3 14-46" fill="#efe3d4" stroke="#8c6a2c" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M78 40l12 4 16 66-11 3-14-46" fill="#efe3d4" stroke="#8c6a2c" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M52 28h16l1 8c-3 3-15 3-18 0Z" fill="#3d2a1a" stroke="#8c6a2c" stroke-width="1.2"/>
+  <path d="M42 38c6-2 12-2 18-2s12 0 18 2l3 28-1 32 2 62H38l2-62-1-32Z" fill="#3d2a1a" stroke="#8c6a2c" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M65 37l10 22" fill="none" stroke="#e2c486" stroke-width="1.2"/>
+  <g fill="#e2c486"><circle cx="67" cy="41" r="1.2"/><circle cx="69.8" cy="47" r="1.2"/><circle cx="72.6" cy="53" r="1.2"/></g>
+  <g transform="translate(60 183)"><ellipse rx="26" ry="9" fill="#3d2a1a" stroke="#8c6a2c" stroke-width="1.4"/><path d="M-26 0c4-9 48-9 52 0" fill="none" stroke="#8c6a2c" stroke-width="1.2"/><g fill="none" stroke="#e2c486" stroke-width=".9"><path d="M-22-2c8 6 36 6 44 0"/><path d="M-18-5c10 7 26 7 36 0"/><path d="M-12-6.5l24 9M-4-7l20 8"/></g></g>
+</svg><figcaption><b data-i="dressMen">Quý ông</b><span data-i="dressMenText">Áo dài nam, khăn đóng tuỳ chọn</span></figcaption></figure>
+    </div>
+    <p class="muted dress-note" data-i="dressNote">Nếu không có áo dài, quý khách vui lòng chọn trang phục lịch sự. Sự hiện diện của quý khách mới là điều quý nhất.</p>
+  </div>
+</section>
+
+<section class="band blush" id="album">
   <div class="wide center">
     <h2 data-i="albumTitle">Album ảnh cưới</h2>
     <div class="slider" id="slider" tabindex="0" aria-label="Album"></div>
@@ -331,7 +373,7 @@ footer .script{font-size:48px;color:#fff;line-height:1.1}
 </section>
 
 
-<section class="band blush center" id="rsvp">
+<section class="band center" id="rsvp">
   <div class="wrap">
     <h2 data-i="rsvpTitle">Xác nhận tham dự</h2>
     <p class="muted" style="margin:0" data-i="rsvpSub">Sự hiện diện của quý khách là niềm vinh hạnh cho gia đình chúng tôi. Mong quý khách báo trước sự có mặt để gia đình chuẩn bị đón tiếp thật chu đáo. Trân trọng!</p>
@@ -353,7 +395,7 @@ footer .script{font-size:48px;color:#fff;line-height:1.1}
   </div>
 </section>
 
-<section class="band center" id="wishes">
+<section class="band blush center" id="wishes">
   <div class="wrap">
     <h2 data-i="wishTitle">Gửi lời chúc</h2>
     <form id="wishForm" style="margin-top:12px">
@@ -366,7 +408,7 @@ footer .script{font-size:48px;color:#fff;line-height:1.1}
   </div>
 </section>
 
-<section class="band blush center" id="gift">
+<section class="band center" id="gift">
   <div class="wrap">
     <h2 data-i="giftTitle">Hộp mừng cưới</h2>
     <p class="muted" style="margin:0" data-i="giftSub">Gửi chút quà nhỏ chúc phúc cho cô dâu chú rể</p>
@@ -419,8 +461,8 @@ footer .script{font-size:48px;color:#fff;line-height:1.1}
 {
 const $=id=>document.getElementById(id);
 const T={
-vi:{dear:'Trân trọng kính mời',guestDefault:'Quý khách',heroSub:'đến dự lễ thành hôn của chúng tôi',cardLabel:'Thiệp mời cưới',open:'Mở thiệp',cont:'Xem tiếp ↓',groomFamily:'Nhà trai',mr:'Ông',mrs:'Bà',announce:'Trân trọng báo tin lễ thành hôn của con chúng tôi',groom:'Chú rể',bride:'Cô dâu',weekday:'Thứ Năm',lunar:'(Tức ngày 16 tháng 11 năm Bính Ngọ)',ceremony:'Lễ thành hôn',reception:'Tiệc cưới',atHome:'Tại tư gia nhà trai',days:'ngày',hours:'giờ',mins:'phút',secs:'giây',addCal:'Thêm vào Google Calendar',venueTitle:'Địa điểm',venueName:'Tư gia nhà trai',directions:'Chỉ đường',albumTitle:'Album ảnh cưới',filmTitle:'Ảnh film',prev:'‹ Trước',next:'Sau ›',rsvpTitle:'Xác nhận tham dự',rsvpSub:'Sự hiện diện của quý khách là niềm vinh hạnh cho gia đình chúng tôi. Mong quý khách báo trước sự có mặt để gia đình chuẩn bị đón tiếp thật chu đáo. Trân trọng!',yourName:'Họ và tên',attend:'Bạn sẽ tham dự chứ?',yes:'Chắc chắn rồi',no:'Rất tiếc, không thể đến',guests:'Số người tham dự',send:'Gửi xác nhận',draftNote:'Bản nháp: phản hồi chưa được lưu',sendErr:'Chưa gửi được, vui lòng kiểm tra mạng và thử lại.',sending:'Đang gửi…',wishTitle:'Gửi lời chúc',yourWish:'Lời chúc',post:'Gửi lời chúc',noWish:'Hãy là người đầu tiên gửi lời chúc đến cô dâu chú rể.',giftTitle:'Hộp mừng cưới',giftSub:'Gửi chút quà nhỏ chúc phúc cho cô dâu chú rể',bank:'Ngân hàng',acct:'Số tài khoản',holder:'Chủ tài khoản',giftNote:'Đang chờ thông tin tài khoản và mã QR',giftSend:'Gửi quà mừng',musicOn:'Bật nhạc',musicOff:'Tắt nhạc',qrHold:'Nhấn giữ ảnh để lưu mã QR',copyAcct:'Sao chép số tài khoản',copied:'Đã sao chép',giftThanks:'Cảm ơn tấm lòng của quý khách!',giftScan:'Quét mã QR hoặc chuyển khoản theo thông tin dưới đây',pickup:'Nhà trai đi đón dâu',pickupNote:'Đoàn nhà trai đến nhà gái rước dâu',mapFrom:'Nhà gái',mapTo:'Nhà trai · Số 2 Xóm Miễu',mapNote:'Bản đồ minh hoạ, bấm "Chỉ đường" để mở Google Maps',qrPending:'Mã QR sẽ được cập nhật',thanksFooter:'Rất hân hạnh được đón tiếp!',tyYes:n=>'Hẹn gặp '+n+' trong ngày vui!',tyNo:n=>'Cảm ơn '+n,txYes:c=>'Gia đình đã ghi nhận '+c+' người tham dự.',txNo:'Cảm ơn bạn đã báo cho chúng tôi biết.',calTitle:'Lễ thành hôn Hữu Tâm & Hồng Ngọc',openAria:'Mở thiệp'},
-en:{dear:'You are cordially invited',guestDefault:'Dear Guest',heroSub:'to celebrate our wedding',cardLabel:'Wedding invitation',open:'Open invitation',cont:'Continue ↓',groomFamily:'Groom’s family',mr:'Mr',mrs:'Mrs',announce:'joyfully announce the wedding of their son',groom:'Groom',bride:'Bride',weekday:'Thursday',lunar:'(16th day of the 11th lunar month)',ceremony:'Wedding ceremony',reception:'Wedding reception',atHome:'At the groom’s family home',days:'days',hours:'hours',mins:'minutes',secs:'seconds',addCal:'Add to Google Calendar',venueTitle:'Venue',venueName:'Groom’s family home',directions:'Get directions',albumTitle:'Wedding album',filmTitle:'On film',prev:'‹ Prev',next:'Next ›',rsvpTitle:'Will you join us?',rsvpSub:'Your presence would be an honour for our families. Please let us know in advance so we can prepare to welcome you properly. With warm regards!',yourName:'Your name',attend:'Will you attend?',yes:'Joyfully accept',no:'Regretfully decline',guests:'Number of guests',send:'Send reply',draftNote:'Draft: replies are not saved yet',sendErr:'Could not send. Please check your connection and try again.',sending:'Sending…',wishTitle:'Wishes for the couple',yourWish:'Your wish',post:'Post wish',noWish:'Be the first to send the couple your wishes.',giftTitle:'Wedding gift box',giftSub:'Leave a little gift of blessing for the couple',bank:'Bank',acct:'Account no.',holder:'Account name',giftNote:'Waiting for bank details and QR code',giftSend:'Send a wedding gift',musicOn:'Play music',musicOff:'Pause music',qrHold:'Press and hold to save the QR',copyAcct:'Copy account number',copied:'Copied',giftThanks:'Thank you for your kindness!',giftScan:'Scan the QR code or transfer using the details below',pickup:'Groom\u2019s family fetches the bride',pickupNote:'The groom\u2019s family travels to the bride\u2019s home',mapFrom:'Bride\u2019s home',mapTo:'Groom\u2019s home · No. 2 Xóm Miễu',mapNote:'Illustrative map, tap "Get directions" for Google Maps',qrPending:'QR code coming soon',thanksFooter:'We look forward to celebrating with you!',tyYes:n=>'See you there, '+n+'!',tyNo:n=>'Thank you, '+n,txYes:c=>'We have noted '+c+' guest(s).',txNo:'Thank you for letting us know.',calTitle:'Wedding of Huu Tam & Hong Ngoc',openAria:'Open invitation'}
+vi:{dear:'Trân trọng kính mời',guestDefault:'Quý khách',heroSub:'đến dự lễ thành hôn của chúng tôi',cardLabel:'Thiệp mời cưới',open:'Mở thiệp',cont:'Xem tiếp ↓',groomFamily:'Nhà trai',mr:'Ông',mrs:'Bà',announce:'Trân trọng báo tin lễ thành hôn của con chúng tôi',groom:'Chú rể',bride:'Cô dâu',weekday:'Thứ Năm',lunar:'(Tức ngày 16 tháng 11 năm Bính Ngọ)',ceremony:'Lễ thành hôn',reception:'Tiệc cưới',atHome:'Tại tư gia nhà trai',days:'ngày',hours:'giờ',mins:'phút',secs:'giây',addCal:'Thêm vào Google Calendar',venueTitle:'Địa điểm',venueName:'Tư gia nhà trai',directions:'Chỉ đường',albumTitle:'Album ảnh cưới',filmTitle:'Ảnh film',prev:'‹ Trước',next:'Sau ›',rsvpTitle:'Xác nhận tham dự',rsvpSub:'Sự hiện diện của quý khách là niềm vinh hạnh cho gia đình chúng tôi. Mong quý khách báo trước sự có mặt để gia đình chuẩn bị đón tiếp thật chu đáo. Trân trọng!',yourName:'Họ và tên',attend:'Bạn sẽ tham dự chứ?',yes:'Chắc chắn rồi',no:'Rất tiếc, không thể đến',guests:'Số người tham dự',send:'Gửi xác nhận',draftNote:'Bản nháp: phản hồi chưa được lưu',sendErr:'Chưa gửi được, vui lòng kiểm tra mạng và thử lại.',sending:'Đang gửi…',dressTitle:'Trang phục',dressLead:'Để ngày vui thêm ấm áp và đậm đà bản sắc, gia đình rất mong quý khách cùng diện áo dài truyền thống khi đến chung vui.',dressWomen:'Quý cô',dressWomenText:'Áo dài truyền thống',dressMen:'Quý ông',dressMenText:'Áo dài nam, khăn đóng tuỳ chọn',dressNote:'Nếu không có áo dài, quý khách vui lòng chọn trang phục lịch sự. Sự hiện diện của quý khách mới là điều quý nhất.',wishTitle:'Gửi lời chúc',yourWish:'Lời chúc',post:'Gửi lời chúc',noWish:'Hãy là người đầu tiên gửi lời chúc đến cô dâu chú rể.',giftTitle:'Hộp mừng cưới',giftSub:'Gửi chút quà nhỏ chúc phúc cho cô dâu chú rể',bank:'Ngân hàng',acct:'Số tài khoản',holder:'Chủ tài khoản',giftNote:'Đang chờ thông tin tài khoản và mã QR',giftSend:'Gửi quà mừng',musicOn:'Bật nhạc',musicOff:'Tắt nhạc',qrHold:'Nhấn giữ ảnh để lưu mã QR',copyAcct:'Sao chép số tài khoản',copied:'Đã sao chép',giftThanks:'Cảm ơn tấm lòng của quý khách!',giftScan:'Quét mã QR hoặc chuyển khoản theo thông tin dưới đây',pickup:'Nhà trai đi đón dâu',pickupNote:'Đoàn nhà trai đến nhà gái rước dâu',mapFrom:'Nhà gái',mapTo:'Nhà trai · Số 2 Xóm Miễu',mapNote:'Bản đồ minh hoạ, bấm "Chỉ đường" để mở Google Maps',qrPending:'Mã QR sẽ được cập nhật',thanksFooter:'Rất hân hạnh được đón tiếp!',tyYes:n=>'Hẹn gặp '+n+' trong ngày vui!',tyNo:n=>'Cảm ơn '+n,txYes:c=>'Gia đình đã ghi nhận '+c+' người tham dự.',txNo:'Cảm ơn bạn đã báo cho chúng tôi biết.',calTitle:'Lễ thành hôn Hữu Tâm & Hồng Ngọc',openAria:'Mở thiệp'},
+en:{dear:'You are cordially invited',guestDefault:'Dear Guest',heroSub:'to celebrate our wedding',cardLabel:'Wedding invitation',open:'Open invitation',cont:'Continue ↓',groomFamily:'Groom’s family',mr:'Mr',mrs:'Mrs',announce:'joyfully announce the wedding of their son',groom:'Groom',bride:'Bride',weekday:'Thursday',lunar:'(16th day of the 11th lunar month)',ceremony:'Wedding ceremony',reception:'Wedding reception',atHome:'At the groom’s family home',days:'days',hours:'hours',mins:'minutes',secs:'seconds',addCal:'Add to Google Calendar',venueTitle:'Venue',venueName:'Groom’s family home',directions:'Get directions',albumTitle:'Wedding album',filmTitle:'On film',prev:'‹ Prev',next:'Next ›',rsvpTitle:'Will you join us?',rsvpSub:'Your presence would be an honour for our families. Please let us know in advance so we can prepare to welcome you properly. With warm regards!',yourName:'Your name',attend:'Will you attend?',yes:'Joyfully accept',no:'Regretfully decline',guests:'Number of guests',send:'Send reply',draftNote:'Draft: replies are not saved yet',sendErr:'Could not send. Please check your connection and try again.',sending:'Sending…',dressTitle:'Dress code',dressLead:'To make the day warmer and true to our heritage, we would love for you to wear the traditional Vietnamese áo dài.',dressWomen:'Ladies',dressWomenText:'Traditional áo dài',dressMen:'Gentlemen',dressMenText:'Men\u2019s áo dài, khăn đóng optional',dressNote:'If you don\u2019t have an áo dài, smart attire is perfectly fine. Your presence matters most to us.',wishTitle:'Wishes for the couple',yourWish:'Your wish',post:'Post wish',noWish:'Be the first to send the couple your wishes.',giftTitle:'Wedding gift box',giftSub:'Leave a little gift of blessing for the couple',bank:'Bank',acct:'Account no.',holder:'Account name',giftNote:'Waiting for bank details and QR code',giftSend:'Send a wedding gift',musicOn:'Play music',musicOff:'Pause music',qrHold:'Press and hold to save the QR',copyAcct:'Copy account number',copied:'Copied',giftThanks:'Thank you for your kindness!',giftScan:'Scan the QR code or transfer using the details below',pickup:'Groom\u2019s family fetches the bride',pickupNote:'The groom\u2019s family travels to the bride\u2019s home',mapFrom:'Bride\u2019s home',mapTo:'Groom\u2019s home · No. 2 Xóm Miễu',mapNote:'Illustrative map, tap "Get directions" for Google Maps',qrPending:'QR code coming soon',thanksFooter:'We look forward to celebrating with you!',tyYes:n=>'See you there, '+n+'!',tyNo:n=>'Thank you, '+n,txYes:c=>'We have noted '+c+' guest(s).',txNo:'Thank you for letting us know.',calTitle:'Wedding of Huu Tam & Hong Ngoc',openAria:'Open invitation'}
 };
 let lang='vi';try{lang=localStorage.getItem('wlang')||'vi'}catch(_){}
 let guestName='';
@@ -436,7 +478,7 @@ document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',
 $('mapBtn').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('Số 2 Xóm Miễu, Vĩnh Ninh, Đại Thanh, Hà Nội');
 
 // guest name from link: …#Cô-Lan
-const sections=/^(top|invite|venue|album|rsvp|wishes|gift)$/;
+const sections=/^(top|invite|venue|dress|album|rsvp|wishes|gift)$/;
 const fromHex=x=>{try{return new TextDecoder().decode(new Uint8Array(x.match(/../g).map(b=>parseInt(b,16))))}catch(_){return ''}};
 const readGuest=()=>{let n='';try{n=new URLSearchParams(location.search).get('to')||''}catch(_){}
   let h='';try{h=decodeURIComponent(location.hash.slice(1))}catch(_){h=''}
