@@ -120,12 +120,23 @@ a{color:var(--wine)}
 
 /* dress code */
 .dress-lead{max-width:560px;margin:0 auto}
-.dress-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,4vw,40px);max-width:520px;margin:26px auto 18px}
-.dress{margin:0;background:var(--blush);border:1px solid var(--line);border-radius:999px 999px 14px 14px/34% 34% 14px 14px;padding:22px 12px 16px}
-.dress-art{width:min(150px,100%);height:auto;display:block;margin:0 auto}
-.dress figcaption{margin-top:10px;display:grid;gap:2px}
-.dress figcaption b{font:600 22px "Cormorant Garamond",serif;color:var(--wine)}
-.dress figcaption span{font-size:14px;color:var(--soft)}
+.dz{display:block;width:100%;padding:0;border:0;background:#fff;cursor:zoom-in;overflow:hidden}
+.dz img{width:100%;height:100%;object-fit:contain;display:block;transition:transform .5s}
+.dz:hover img{transform:scale(1.03)}
+.dz:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.dress-feature{margin:26px auto 0;max-width:440px}
+.dress-feature .dz{border-radius:999px 999px 14px 14px/30% 30% 14px 14px;border:1px solid var(--gold);padding:6px;background:#8f1a1a;box-shadow:0 18px 36px -18px rgba(71,12,25,.55)}
+.dress-feature .dz img{border-radius:999px 999px 10px 10px/30% 30% 10px 10px;height:auto}
+.dress-who{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.dress-who span{display:grid;gap:2px;background:var(--blush);border:1px solid var(--line);border-radius:12px;padding:10px 8px}
+.dress-who b{font:600 21px "Cormorant Garamond",serif;color:var(--wine)}
+.dress-who i{font-style:normal;font-size:14px;color:var(--soft)}
+.dress-more{margin:30px 0 12px;font:600 22px "Cormorant Garamond",serif;color:var(--wine)}
+.dress-samples{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:640px;margin:0 auto 20px}
+.dress-samples .dz{aspect-ratio:3/4;border-radius:12px;border:1px solid var(--line)}
+.dress-samples .dz img{padding:4px}
+@media(max-width:600px){.dress-samples{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.dz img{transition:none}}
 .dress-note{max-width:520px;margin:0 auto;font-size:15px}
 
 /* album slider */
@@ -331,29 +342,19 @@ footer .script{font-size:48px;color:#fff;line-height:1.1}
   <div class="wrap">
     <h2 data-i="dressTitle">Trang phục</h2>
     <p class="dress-lead" data-i="dressLead">Để ngày vui thêm ấm áp và đậm đà bản sắc, gia đình rất mong quý khách cùng diện áo dài truyền thống khi đến chung vui.</p>
-    <div class="dress-row">
-      <figure class="dress"><svg class="dress-art" viewBox="0 -4 120 204" role="img" aria-label="Áo dài nữ">
-  <path d="M60 14c0-5 7-5 7-10S60-1 57 3" fill="none" stroke="#8c6a2c" stroke-width="1.6" stroke-linecap="round"/><path d="M60 14L26 30h68Z" fill="none" stroke="#8c6a2c" stroke-width="1.6" stroke-linejoin="round"/>
-  <path d="M44 40l-10 4 -18 70 9 3 15-52" fill="#f7ebe8" stroke="#8c6a2c" stroke-width="1.4" stroke-linejoin="round"/>
-  <path d="M76 40l10 4 18 70-9 3-15-52" fill="#f7ebe8" stroke="#8c6a2c" stroke-width="1.4" stroke-linejoin="round"/>
-  <path d="M38 98 L30 194 Q60 199 90 194 L82 98Z" fill="#e8c8c3" stroke="#8c6a2c" stroke-width="1.2"/>
-  <path d="M52 28h16l1 8c-3 3-15 3-18 0Z" fill="#6b1426" stroke="#8c6a2c" stroke-width="1.2"/>
-  <path d="M44 38c5-2 11-2 16-2s11 0 16 2l2 18c-3 8-6 14-6 22l3 20H45l3-20c0-8-3-14-6-22Z" fill="#6b1426" stroke="#8c6a2c" stroke-width="1.4" stroke-linejoin="round"/>
-  <path d="M45 98 L38 192 Q58 196 78 192 L75 98Z" fill="#6b1426" stroke="#8c6a2c" stroke-width="1.4" stroke-linejoin="round"/>
-  <path d="M65 37l9 20" fill="none" stroke="#e2c486" stroke-width="1.2"/>
-  <g fill="#e2c486"><circle cx="67" cy="41" r="1.2"/><circle cx="69.5" cy="46.5" r="1.2"/><circle cx="72" cy="52" r="1.2"/></g>
-  <g fill="none" stroke="#e2c486" stroke-width=".9" opacity=".9"><path d="M54 120c4-6 10-6 12 0s-6 9-8 4"/><path d="M50 150c5-5 11-4 12 2"/><path d="M60 170c4-4 9-3 10 2"/><circle cx="63" cy="136" r="2"/><circle cx="55" cy="166" r="1.6"/></g>
-</svg><figcaption><b data-i="dressWomen">Quý cô</b><span data-i="dressWomenText">Áo dài truyền thống</span></figcaption></figure>
-      <figure class="dress"><svg class="dress-art" viewBox="0 -4 120 204" role="img" aria-label="Áo dài nam và khăn đóng">
-  <path d="M60 14c0-5 7-5 7-10S60-1 57 3" fill="none" stroke="#8c6a2c" stroke-width="1.6" stroke-linecap="round"/><path d="M60 14L26 30h68Z" fill="none" stroke="#8c6a2c" stroke-width="1.6" stroke-linejoin="round"/>
-  <path d="M42 40l-12 4 -16 66 11 3 14-46" fill="#efe3d4" stroke="#8c6a2c" stroke-width="1.4" stroke-linejoin="round"/>
-  <path d="M78 40l12 4 16 66-11 3-14-46" fill="#efe3d4" stroke="#8c6a2c" stroke-width="1.4" stroke-linejoin="round"/>
-  <path d="M52 28h16l1 8c-3 3-15 3-18 0Z" fill="#3d2a1a" stroke="#8c6a2c" stroke-width="1.2"/>
-  <path d="M42 38c6-2 12-2 18-2s12 0 18 2l3 28-1 32 2 62H38l2-62-1-32Z" fill="#3d2a1a" stroke="#8c6a2c" stroke-width="1.4" stroke-linejoin="round"/>
-  <path d="M65 37l10 22" fill="none" stroke="#e2c486" stroke-width="1.2"/>
-  <g fill="#e2c486"><circle cx="67" cy="41" r="1.2"/><circle cx="69.8" cy="47" r="1.2"/><circle cx="72.6" cy="53" r="1.2"/></g>
-  <g transform="translate(60 183)"><ellipse rx="26" ry="9" fill="#3d2a1a" stroke="#8c6a2c" stroke-width="1.4"/><path d="M-26 0c4-9 48-9 52 0" fill="none" stroke="#8c6a2c" stroke-width="1.2"/><g fill="none" stroke="#e2c486" stroke-width=".9"><path d="M-22-2c8 6 36 6 44 0"/><path d="M-18-5c10 7 26 7 36 0"/><path d="M-12-6.5l24 9M-4-7l20 8"/></g></g>
-</svg><figcaption><b data-i="dressMen">Quý ông</b><span data-i="dressMenText">Áo dài nam, khăn đóng tuỳ chọn</span></figcaption></figure>
+    <figure class="dress-feature">
+      <button class="dz" type="button" data-d="0" aria-label="Gợi ý trang phục 1"><img src="dress/feature.jpg" alt="Gợi ý áo dài cho quý ông và quý cô" width="932" height="1400"></button>
+      <figcaption class="dress-who">
+        <span><b data-i="dressWomen">Quý cô</b> <i data-i="dressWomenText">Áo dài truyền thống</i></span>
+        <span><b data-i="dressMen">Quý ông</b> <i data-i="dressMenText">Áo dài nam, khăn đóng tuỳ chọn</i></span>
+      </figcaption>
+    </figure>
+    <h3 class="dress-more" data-i="dressMore">Thêm gợi ý</h3>
+    <div class="dress-samples">
+      <button class="dz" type="button" data-d="1" aria-label="Gợi ý trang phục 2"><img src="dress/s1.jpg" alt="" loading="lazy"></button>
+      <button class="dz" type="button" data-d="2" aria-label="Gợi ý trang phục 3"><img src="dress/s2.jpg" alt="" loading="lazy"></button>
+      <button class="dz" type="button" data-d="3" aria-label="Gợi ý trang phục 4"><img src="dress/s3.jpg" alt="" loading="lazy"></button>
+      <button class="dz" type="button" data-d="4" aria-label="Gợi ý trang phục 5"><img src="dress/s4.jpg" alt="" loading="lazy"></button>
     </div>
     <p class="muted dress-note" data-i="dressNote">Nếu không có áo dài, quý khách vui lòng chọn trang phục lịch sự. Sự hiện diện của quý khách mới là điều quý nhất.</p>
   </div>
@@ -461,8 +462,8 @@ footer .script{font-size:48px;color:#fff;line-height:1.1}
 {
 const $=id=>document.getElementById(id);
 const T={
-vi:{dear:'Trân trọng kính mời',guestDefault:'Quý khách',heroSub:'đến dự lễ thành hôn của chúng tôi',cardLabel:'Thiệp mời cưới',open:'Mở thiệp',cont:'Xem tiếp ↓',groomFamily:'Nhà trai',mr:'Ông',mrs:'Bà',announce:'Trân trọng báo tin lễ thành hôn của con chúng tôi',groom:'Chú rể',bride:'Cô dâu',weekday:'Thứ Năm',lunar:'(Tức ngày 16 tháng 11 năm Bính Ngọ)',ceremony:'Lễ thành hôn',reception:'Tiệc cưới',atHome:'Tại tư gia nhà trai',days:'ngày',hours:'giờ',mins:'phút',secs:'giây',addCal:'Thêm vào Google Calendar',venueTitle:'Địa điểm',venueName:'Tư gia nhà trai',directions:'Chỉ đường',albumTitle:'Album ảnh cưới',filmTitle:'Ảnh film',prev:'‹ Trước',next:'Sau ›',rsvpTitle:'Xác nhận tham dự',rsvpSub:'Sự hiện diện của quý khách là niềm vinh hạnh cho gia đình chúng tôi. Mong quý khách báo trước sự có mặt để gia đình chuẩn bị đón tiếp thật chu đáo. Trân trọng!',yourName:'Họ và tên',attend:'Bạn sẽ tham dự chứ?',yes:'Chắc chắn rồi',no:'Rất tiếc, không thể đến',guests:'Số người tham dự',send:'Gửi xác nhận',draftNote:'Bản nháp: phản hồi chưa được lưu',sendErr:'Chưa gửi được, vui lòng kiểm tra mạng và thử lại.',sending:'Đang gửi…',dressTitle:'Trang phục',dressLead:'Để ngày vui thêm ấm áp và đậm đà bản sắc, gia đình rất mong quý khách cùng diện áo dài truyền thống khi đến chung vui.',dressWomen:'Quý cô',dressWomenText:'Áo dài truyền thống',dressMen:'Quý ông',dressMenText:'Áo dài nam, khăn đóng tuỳ chọn',dressNote:'Nếu không có áo dài, quý khách vui lòng chọn trang phục lịch sự. Sự hiện diện của quý khách mới là điều quý nhất.',wishTitle:'Gửi lời chúc',yourWish:'Lời chúc',post:'Gửi lời chúc',noWish:'Hãy là người đầu tiên gửi lời chúc đến cô dâu chú rể.',giftTitle:'Hộp mừng cưới',giftSub:'Gửi chút quà nhỏ chúc phúc cho cô dâu chú rể',bank:'Ngân hàng',acct:'Số tài khoản',holder:'Chủ tài khoản',giftNote:'Đang chờ thông tin tài khoản và mã QR',giftSend:'Gửi quà mừng',musicOn:'Bật nhạc',musicOff:'Tắt nhạc',qrHold:'Nhấn giữ ảnh để lưu mã QR',copyAcct:'Sao chép số tài khoản',copied:'Đã sao chép',giftThanks:'Cảm ơn tấm lòng của quý khách!',giftScan:'Quét mã QR hoặc chuyển khoản theo thông tin dưới đây',pickup:'Nhà trai đi đón dâu',pickupNote:'Đoàn nhà trai đến nhà gái rước dâu',mapFrom:'Nhà gái',mapTo:'Nhà trai · Số 2 Xóm Miễu',mapNote:'Bản đồ minh hoạ, bấm "Chỉ đường" để mở Google Maps',qrPending:'Mã QR sẽ được cập nhật',thanksFooter:'Rất hân hạnh được đón tiếp!',tyYes:n=>'Hẹn gặp '+n+' trong ngày vui!',tyNo:n=>'Cảm ơn '+n,txYes:c=>'Gia đình đã ghi nhận '+c+' người tham dự.',txNo:'Cảm ơn bạn đã báo cho chúng tôi biết.',calTitle:'Lễ thành hôn Hữu Tâm & Hồng Ngọc',openAria:'Mở thiệp'},
-en:{dear:'You are cordially invited',guestDefault:'Dear Guest',heroSub:'to celebrate our wedding',cardLabel:'Wedding invitation',open:'Open invitation',cont:'Continue ↓',groomFamily:'Groom’s family',mr:'Mr',mrs:'Mrs',announce:'joyfully announce the wedding of their son',groom:'Groom',bride:'Bride',weekday:'Thursday',lunar:'(16th day of the 11th lunar month)',ceremony:'Wedding ceremony',reception:'Wedding reception',atHome:'At the groom’s family home',days:'days',hours:'hours',mins:'minutes',secs:'seconds',addCal:'Add to Google Calendar',venueTitle:'Venue',venueName:'Groom’s family home',directions:'Get directions',albumTitle:'Wedding album',filmTitle:'On film',prev:'‹ Prev',next:'Next ›',rsvpTitle:'Will you join us?',rsvpSub:'Your presence would be an honour for our families. Please let us know in advance so we can prepare to welcome you properly. With warm regards!',yourName:'Your name',attend:'Will you attend?',yes:'Joyfully accept',no:'Regretfully decline',guests:'Number of guests',send:'Send reply',draftNote:'Draft: replies are not saved yet',sendErr:'Could not send. Please check your connection and try again.',sending:'Sending…',dressTitle:'Dress code',dressLead:'To make the day warmer and true to our heritage, we would love for you to wear the traditional Vietnamese áo dài.',dressWomen:'Ladies',dressWomenText:'Traditional áo dài',dressMen:'Gentlemen',dressMenText:'Men\u2019s áo dài, khăn đóng optional',dressNote:'If you don\u2019t have an áo dài, smart attire is perfectly fine. Your presence matters most to us.',wishTitle:'Wishes for the couple',yourWish:'Your wish',post:'Post wish',noWish:'Be the first to send the couple your wishes.',giftTitle:'Wedding gift box',giftSub:'Leave a little gift of blessing for the couple',bank:'Bank',acct:'Account no.',holder:'Account name',giftNote:'Waiting for bank details and QR code',giftSend:'Send a wedding gift',musicOn:'Play music',musicOff:'Pause music',qrHold:'Press and hold to save the QR',copyAcct:'Copy account number',copied:'Copied',giftThanks:'Thank you for your kindness!',giftScan:'Scan the QR code or transfer using the details below',pickup:'Groom\u2019s family fetches the bride',pickupNote:'The groom\u2019s family travels to the bride\u2019s home',mapFrom:'Bride\u2019s home',mapTo:'Groom\u2019s home · No. 2 Xóm Miễu',mapNote:'Illustrative map, tap "Get directions" for Google Maps',qrPending:'QR code coming soon',thanksFooter:'We look forward to celebrating with you!',tyYes:n=>'See you there, '+n+'!',tyNo:n=>'Thank you, '+n,txYes:c=>'We have noted '+c+' guest(s).',txNo:'Thank you for letting us know.',calTitle:'Wedding of Huu Tam & Hong Ngoc',openAria:'Open invitation'}
+vi:{dear:'Trân trọng kính mời',guestDefault:'Quý khách',heroSub:'đến dự lễ thành hôn của chúng tôi',cardLabel:'Thiệp mời cưới',open:'Mở thiệp',cont:'Xem tiếp ↓',groomFamily:'Nhà trai',mr:'Ông',mrs:'Bà',announce:'Trân trọng báo tin lễ thành hôn của con chúng tôi',groom:'Chú rể',bride:'Cô dâu',weekday:'Thứ Năm',lunar:'(Tức ngày 16 tháng 11 năm Bính Ngọ)',ceremony:'Lễ thành hôn',reception:'Tiệc cưới',atHome:'Tại tư gia nhà trai',days:'ngày',hours:'giờ',mins:'phút',secs:'giây',addCal:'Thêm vào Google Calendar',venueTitle:'Địa điểm',venueName:'Tư gia nhà trai',directions:'Chỉ đường',albumTitle:'Album ảnh cưới',filmTitle:'Ảnh film',prev:'‹ Trước',next:'Sau ›',rsvpTitle:'Xác nhận tham dự',rsvpSub:'Sự hiện diện của quý khách là niềm vinh hạnh cho gia đình chúng tôi. Mong quý khách báo trước sự có mặt để gia đình chuẩn bị đón tiếp thật chu đáo. Trân trọng!',yourName:'Họ và tên',attend:'Bạn sẽ tham dự chứ?',yes:'Chắc chắn rồi',no:'Rất tiếc, không thể đến',guests:'Số người tham dự',send:'Gửi xác nhận',draftNote:'Bản nháp: phản hồi chưa được lưu',sendErr:'Chưa gửi được, vui lòng kiểm tra mạng và thử lại.',sending:'Đang gửi…',dressTitle:'Trang phục',dressLead:'Để ngày vui thêm ấm áp và đậm đà bản sắc, gia đình rất mong quý khách cùng diện áo dài truyền thống khi đến chung vui.',dressWomen:'Quý cô',dressWomenText:'Áo dài truyền thống',dressMen:'Quý ông',dressMenText:'Áo dài nam, khăn đóng tuỳ chọn',dressMore:'Thêm gợi ý',dressNote:'Nếu không có áo dài, quý khách vui lòng chọn trang phục lịch sự. Sự hiện diện của quý khách mới là điều quý nhất.',wishTitle:'Gửi lời chúc',yourWish:'Lời chúc',post:'Gửi lời chúc',noWish:'Hãy là người đầu tiên gửi lời chúc đến cô dâu chú rể.',giftTitle:'Hộp mừng cưới',giftSub:'Gửi chút quà nhỏ chúc phúc cho cô dâu chú rể',bank:'Ngân hàng',acct:'Số tài khoản',holder:'Chủ tài khoản',giftNote:'Đang chờ thông tin tài khoản và mã QR',giftSend:'Gửi quà mừng',musicOn:'Bật nhạc',musicOff:'Tắt nhạc',qrHold:'Nhấn giữ ảnh để lưu mã QR',copyAcct:'Sao chép số tài khoản',copied:'Đã sao chép',giftThanks:'Cảm ơn tấm lòng của quý khách!',giftScan:'Quét mã QR hoặc chuyển khoản theo thông tin dưới đây',pickup:'Nhà trai đi đón dâu',pickupNote:'Đoàn nhà trai đến nhà gái rước dâu',mapFrom:'Nhà gái',mapTo:'Nhà trai · Số 2 Xóm Miễu',mapNote:'Bản đồ minh hoạ, bấm "Chỉ đường" để mở Google Maps',qrPending:'Mã QR sẽ được cập nhật',thanksFooter:'Rất hân hạnh được đón tiếp!',tyYes:n=>'Hẹn gặp '+n+' trong ngày vui!',tyNo:n=>'Cảm ơn '+n,txYes:c=>'Gia đình đã ghi nhận '+c+' người tham dự.',txNo:'Cảm ơn bạn đã báo cho chúng tôi biết.',calTitle:'Lễ thành hôn Hữu Tâm & Hồng Ngọc',openAria:'Mở thiệp'},
+en:{dear:'You are cordially invited',guestDefault:'Dear Guest',heroSub:'to celebrate our wedding',cardLabel:'Wedding invitation',open:'Open invitation',cont:'Continue ↓',groomFamily:'Groom’s family',mr:'Mr',mrs:'Mrs',announce:'joyfully announce the wedding of their son',groom:'Groom',bride:'Bride',weekday:'Thursday',lunar:'(16th day of the 11th lunar month)',ceremony:'Wedding ceremony',reception:'Wedding reception',atHome:'At the groom’s family home',days:'days',hours:'hours',mins:'minutes',secs:'seconds',addCal:'Add to Google Calendar',venueTitle:'Venue',venueName:'Groom’s family home',directions:'Get directions',albumTitle:'Wedding album',filmTitle:'On film',prev:'‹ Prev',next:'Next ›',rsvpTitle:'Will you join us?',rsvpSub:'Your presence would be an honour for our families. Please let us know in advance so we can prepare to welcome you properly. With warm regards!',yourName:'Your name',attend:'Will you attend?',yes:'Joyfully accept',no:'Regretfully decline',guests:'Number of guests',send:'Send reply',draftNote:'Draft: replies are not saved yet',sendErr:'Could not send. Please check your connection and try again.',sending:'Sending…',dressTitle:'Dress code',dressLead:'To make the day warmer and true to our heritage, we would love for you to wear the traditional Vietnamese áo dài.',dressWomen:'Ladies',dressWomenText:'Traditional áo dài',dressMen:'Gentlemen',dressMenText:'Men\u2019s áo dài, khăn đóng optional',dressMore:'More ideas',dressNote:'If you don\u2019t have an áo dài, smart attire is perfectly fine. Your presence matters most to us.',wishTitle:'Wishes for the couple',yourWish:'Your wish',post:'Post wish',noWish:'Be the first to send the couple your wishes.',giftTitle:'Wedding gift box',giftSub:'Leave a little gift of blessing for the couple',bank:'Bank',acct:'Account no.',holder:'Account name',giftNote:'Waiting for bank details and QR code',giftSend:'Send a wedding gift',musicOn:'Play music',musicOff:'Pause music',qrHold:'Press and hold to save the QR',copyAcct:'Copy account number',copied:'Copied',giftThanks:'Thank you for your kindness!',giftScan:'Scan the QR code or transfer using the details below',pickup:'Groom\u2019s family fetches the bride',pickupNote:'The groom\u2019s family travels to the bride\u2019s home',mapFrom:'Bride\u2019s home',mapTo:'Groom\u2019s home · No. 2 Xóm Miễu',mapNote:'Illustrative map, tap "Get directions" for Google Maps',qrPending:'QR code coming soon',thanksFooter:'We look forward to celebrating with you!',tyYes:n=>'See you there, '+n+'!',tyNo:n=>'Thank you, '+n,txYes:c=>'We have noted '+c+' guest(s).',txNo:'Thank you for letting us know.',calTitle:'Wedding of Huu Tam & Hong Ngoc',openAria:'Open invitation'}
 };
 let lang='vi';try{lang=localStorage.getItem('wlang')||'vi'}catch(_){}
 let guestName='';
@@ -522,15 +523,17 @@ $('thumbs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if
 sl.scrollLeft=0;fx();window.addEventListener('pageshow',()=>{sl.scrollLeft=0;fx()});
 
 // fullscreen viewer with swipe
-const lb=$('lb'),tr=$('lbTrack');let lastFocus=null,lbi=0;
-tr.innerHTML=album.map(src=>`<div class="lbs"><img src="${src}" alt="" loading="lazy"></div>`).join('');
+const lb=$('lb'),tr=$('lbTrack');let lastFocus=null,lbi=0,lbList=[],lbSet='';
+const fillLb=(list,set)=>{if(lbSet===set)return;lbSet=set;lbList=list;tr.innerHTML=list.map(src=>`<div class="lbs"><img src="${src}" alt="" loading="lazy"></div>`).join('')};
 const lbIdx=()=>Math.round(tr.scrollLeft/tr.clientWidth);
-tr.addEventListener('scroll',()=>{const i=lbIdx();if(i!==lbi){lbi=i;$('lbC').textContent=(i+1)+' / '+N}},{passive:true});
-const openLb=i=>{stopAuto();lastFocus=document.activeElement;lb.hidden=false;document.body.style.overflow='hidden';lbi=i;tr.scrollLeft=i*tr.clientWidth;$('lbC').textContent=(i+1)+' / '+N;$('lbX').focus();
+tr.addEventListener('scroll',()=>{const i=lbIdx();if(i!==lbi){lbi=i;$('lbC').textContent=(i+1)+' / '+lbList.length}},{passive:true});
+const openLb=(i,list=album,set='album')=>{stopAuto();fillLb(list,set);lastFocus=document.activeElement;lb.hidden=false;document.body.style.overflow='hidden';lbi=i;tr.scrollLeft=i*tr.clientWidth;$('lbC').textContent=(i+1)+' / '+lbList.length;$('lbX').focus();
   try{const r=lb.requestFullscreen?.();if(r&&r.catch)r.catch(()=>{})}catch(_){}};
-const closeLb=()=>{lb.hidden=true;document.body.style.overflow='';try{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(_){}goTo(lbi,false);if(lastFocus)lastFocus.focus()};
+const closeLb=()=>{lb.hidden=true;document.body.style.overflow='';try{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(_){}if(lbSet==='album')goTo(lbi,false);if(lastFocus)lastFocus.focus()};
 const lbGo=d=>tr.scrollTo({left:(lbIdx()+d)*tr.clientWidth,behavior:reduce?'auto':'smooth'});
 sl.addEventListener('click',e=>{const b=e.target.closest('.ph');if(b)openLb(+b.dataset.n)});
+const dressImgs=['dress/feature.jpg','dress/s1.jpg','dress/s2.jpg','dress/s3.jpg','dress/s4.jpg'];
+$('dress').addEventListener('click',e=>{const b=e.target.closest('.dz');if(b)openLb(+b.dataset.d,dressImgs,'dress')});
 $('lbX').addEventListener('click',closeLb);$('lbP').addEventListener('click',()=>lbGo(-1));$('lbN').addEventListener('click',()=>lbGo(1));
 document.addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape')closeLb();if(e.key==='ArrowLeft')lbGo(-1);if(e.key==='ArrowRight')lbGo(1)});
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&!lb.hidden){}});
